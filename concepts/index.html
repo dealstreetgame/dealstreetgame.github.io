@@ -20,7 +20,7 @@ const US2=x=>'$'+x.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
 const P1=x=>x.toFixed(1)+'%',P2=x=>x.toFixed(2)+'%',N0=x=>String(Math.round(x)),N1=x=>(+x).toFixed(1),N2=x=>(+x).toFixed(2),YR=x=>x+(x==1?' year':' years');
 const pmt=(L,r,n)=>r?L*r/(1-Math.pow(1+r,-n)):L/n;
 function bond(face,cr,y,n,f){const c=face*cr/f,i=y/f,N=Math.round(n*f);let p=0,d=0;for(let t=1;t<=N;t++){const cf=c+(t==N?face:0),pv=cf/Math.pow(1+i,t);p+=pv;d+=t*pv}return{p,mac:d/p/f}}
-const IMG={d1:'61-d1_base.jpg',d2:'107-d2_base.jpg',d3:'111-d3_base.jpg',d4:'118-d4_base.jpg',d5:'123-d5_base.jpg',d6:'128-d6_base.jpg',d7:'143-d7_base.jpg',d8:'139-d8_base.jpg'};
+const IMG={d1:'61-d1_base.jpg',d2:'107-d2_base.jpg',d3:'111-d3_base.jpg',d4:'118-d4_base.jpg',d5:'123-d5_base.jpg',d6:'128-d6_base.jpg',d7:'143-d7_base.jpg',d8:'139-d8_base.jpg',d9:'139-d8_base.jpg',d10:'111-d3_base.jpg',d11:'143-d7_base.jpg',d12:'123-d5_base.jpg',d13:'118-d4_base.jpg'};
 const BASE=(window.IMGBASE||'');
 function line(series,o){const W=640,H=260,m={l:56,r:16,t:14,b:38};let xs=[],ys=[];series.forEach(s=>s.pts.forEach(p=>{xs.push(p[0]);ys.push(p[1])}));
 const x0=o.x0!=null?o.x0:Math.min(...xs),x1=Math.max(...xs),y0=o.y0!=null?o.y0:Math.min(...ys),y1=Math.max(...ys)*1.05||1;
@@ -197,7 +197,65 @@ const MODS=[
   out:V=>{const v=V.cf/(V.r/100);return `<p>A steady $${V.cf}m a year, discounted at ${P1(V.r)}, is worth <b>$${v.toFixed(0)}m</b>.</p><p>At ${P1(V.r+2)} it would be worth $${(V.cf/((V.r+2)/100)).toFixed(0)}m. A two-point rise in risk costs $${(v-V.cf/((V.r+2)/100)).toFixed(0)}m of value.</p>`},
   ch:V=>{const a=[];for(let r=5;r<=20;r+=0.5)a.push([r,V.cf/(r/100)]);return line([{pts:a,c:'#ffd166',l:'Value at each discount rate'}],{xl:'Discount rate (%)',yf:v=>'$'+Math.round(v)+'m',marks:[[V.r,V.cf/(V.r/100)]],y0:0})},
   fm:''}],
- take:'Time value, bonds, risk and return, CAPM and share valuation are one idea used in different settings: discount future cash at a rate that matches the risk.'}
+ take:'Time value, bonds, risk and return, CAPM and share valuation are one idea used in different settings: discount future cash at a rate that matches the risk.'},
+{id:'d9',title:'The Cost of Capital Desk',topic:'WACC: what money costs a company',cast:['Jordan Walker|CFO','Lukas Meyer|Banker','Mei Zhou|Partner','Diego Ramos|Analyst'],
+ intro:'Jordan\'s company funds itself with shareholders\' money and borrowed money. Lukas asks: what does the whole pot cost, on average?',
+ beats:[
+ {who:1,say:'Shareholders want a return, lenders want interest. The <b>weighted average cost of capital (WACC)</b> blends the two by how much of each the company uses. Interest is tax-deductible, so debt costs less after tax. Today\'s 10-year Treasury yield sets the starting point for the cost of equity.',
+  sl:[['d','Debt as a share of total funding',0,80,5,30,v=>v+'%'],['b','Equity beta',0.4,2,0.1,1.1,N1],['kd','Interest rate on debt',3,12,0.25,6.5,P2],['t','Tax rate',0,40,1,25,v=>v+'%']],
+  out:V=>{const rf=y10(),ke=rf+V.b*5,w=V.d/100,wacc=(1-w)*ke+w*V.kd*(1-V.t/100);return srcNote()+`<p>Cost of equity (CAPM, risk-free ${P2(rf)}, risk premium 5%): <b>${P2(ke)}</b>.</p><p>Cost of debt after tax: ${P2(V.kd)} x (1 - ${V.t}%) = <b>${P2(V.kd*(1-V.t/100))}</b>.</p><p>WACC = ${(100-V.d)}% x ${P2(ke)} + ${V.d}% x ${P2(V.kd*(1-V.t/100))} = <b>${P2(wacc)}</b>.</p>`},
+  ch:V=>{const rf=y10(),ke=rf+V.b*5,a=[];for(let d=0;d<=80;d+=5){const w=d/100;a.push([d,(1-w)*ke+w*V.kd*(1-V.t/100)])}const w=V.d/100;return line([{pts:a,c:'#ffd166',l:'WACC if debt share changes'}],{xl:'Debt share (%)',yf:v=>v.toFixed(1)+'%',marks:[[V.d,(1-w)*ke+w*V.kd*(1-V.t/100)]]})},
+  fm:'WACC = (E/V) x cost of equity + (D/V) x cost of debt x (1 - tax rate)'},
+ {who:2,say:'Mei asks why not borrow as much as possible, since debt looks cheaper. Because more debt makes the <b>equity</b> riskier, and shareholders ask for more. Here the equity beta rises with leverage (the textbook relation), and so does the cost of debt. Find where WACC bottoms out.',
+  sl:[['ba','Business risk (asset beta)',0.4,1.5,0.1,0.8,N1],['t','Tax rate',0,40,1,25,v=>v+'%']],
+  out:V=>{const rf=y10(),f=d=>{const w=d/100,be=V.ba*(1+(1-V.t/100)*w/(1-w)),ke=rf+be*5,kd=rf+0.8+d*d/1500;return (1-w)*ke+w*kd*(1-V.t/100)};let best=0,bw=1e9;for(let d=0;d<=70;d+=5){if(f(d)<bw){bw=f(d);best=d}}return srcNote()+`<p>Lowest WACC in this model: <b>${P2(bw)}</b> at about <b>${best}%</b> debt.</p><p>With no debt, WACC is ${P2(f(0))}.</p><p>A real company also faces distress costs at high debt. Here those show up as a rising interest rate.</p>`},
+  ch:V=>{const rf=y10(),a=[];for(let d=0;d<=70;d+=5){const w=d/100,be=V.ba*(1+(1-V.t/100)*w/(1-w)),ke=rf+be*5,kd=rf+0.8+d*d/1500;a.push([d,(1-w)*ke+w*kd*(1-V.t/100)])}return line([{pts:a,c:'#2ec4b6',l:'WACC'}],{xl:'Debt share (%)',yf:v=>v.toFixed(1)+'%'})},
+  fm:'Equity beta = asset beta x (1 + (1 - tax) x D/E)'}],
+ take:'WACC is the average price of the money a company uses. Use it to discount cash flows of projects that look like the whole business.'},
+{id:'d10',title:'The Divisional Review',topic:'One company, different risks',cast:['Mei Zhou|Partner','Omar Haddad|Investor','Diego Ramos|Analyst','Lukas Meyer|Banker'],
+ intro:'A conglomerate has a stable utility arm and a risky tech arm. Omar asks: should both use the same discount rate?',
+ beats:[
+ {who:2,say:'No. A single company-wide rate makes safe projects look worse and risky projects look better than they are. The right rate depends on the <b>risk of the project</b>, not on who owns it. Test a project against the company WACC and against its own risk-matched rate.',
+  sl:[['pb','Beta of the project',0.3,2,0.1,1.6,N1],['ret','Return the project is expected to earn',4,18,0.25,11,P2],['cw','Company-wide rate used today',5,12,0.25,8,P2]],
+  out:V=>{const rf=y10(),req=rf+V.pb*5,a=V.ret>=V.cw,b=V.ret>=req;return srcNote()+`<p>Return the project\'s risk requires (CAPM, today\'s rates): <b>${P2(req)}</b>.</p><p>Test with the company-wide rate (${P2(V.cw)}): <b>${a?'accept':'reject'}</b>.</p><p>Test with the risk-matched rate: <b>${b?'accept':'reject'}</b>.</p><p>${a!==b?'The two tests disagree. The risk-matched one is right.':'Both tests agree here. Try changing the beta.'}</p>`},
+  ch:V=>{const rf=y10();return line([{pts:[[0,rf],[2,rf+10]],c:'#2ec4b6',l:'Required return by beta'},{pts:[[0,V.cw],[2,V.cw]],c:'#ff6b6b',l:'Company-wide rate',dash:1}],{xl:'Beta',yf:v=>v.toFixed(0)+'%',xf:v=>v.toFixed(1),y0:0,marks:[[V.pb,V.ret,'#ffd166']]})},
+  fm:'Project rate = Risk-free rate + project beta x market risk premium. Accept if expected return is above it.'}],
+ take:'Discount a project at a rate that matches its own risk, not the company average.'},
+{id:'d11',title:'The Capital Budgeting Committee',topic:'NPV, IRR and choosing projects',cast:['Jordan Walker|CFO','Lukas Meyer|Banker','Mei Zhou|Partner','Diego Ramos|Analyst'],
+ intro:'The committee has one factory proposal. Jordan wants a rule that says yes or no, and a way to rank projects when money is limited.',
+ beats:[
+ {who:3,say:'<b>Net present value (NPV)</b> is today\'s value of all the project\'s future cash flows minus what you pay now. Positive NPV adds value. The <b>IRR</b> is the discount rate at which NPV is exactly zero.',
+  sl:[['c','Upfront cost ($ thousand)',100,1000,50,500,v=>US(v*1000)],['cf','Cash flow each year for 5 years ($ thousand)',50,400,10,150,v=>US(v*1000)],['r','Discount rate',2,20,0.5,10,P1]],
+  out:V=>{const npv=r=>-V.c+V.cf*(1-Math.pow(1+r,-5))/r;let lo=0.0001,hi=1;for(let i=0;i<60;i++){const m=(lo+hi)/2;npv(m)>0?lo=m:hi=m}const n=npv(V.r/100);return `<p>NPV at ${P1(V.r)}: <b>${US(n*1000)}</b>. ${n>0?'Accept: it adds value.':'Reject: it destroys value.'}</p><p>IRR: <b>${P1(lo*100)}</b>. The project clears any discount rate below that.</p><p>Payback: ${(V.c/V.cf).toFixed(1)} years (ignores the time value of money).</p>`},
+  ch:V=>{const a=[];for(let r=1;r<=25;r+=1){const x=r/100;a.push([r,-V.c+V.cf*(1-Math.pow(1+x,-5))/x])}return line([{pts:a,c:'#ffd166',l:'NPV by discount rate'},{pts:[[1,0],[25,0]],c:'#8fa3c7',w:1}],{xl:'Discount rate (%)',yf:v=>Math.round(v)+'k',marks:[[V.r,-V.c+V.cf*(1-Math.pow(1+V.r/100,-5))/(V.r/100)]]})},
+  fm:'NPV = - cost + sum of cash flow / (1 + rate)^t. IRR is the rate where NPV = 0.'},
+ {who:1,say:'Lukas shows the catch with limited money. Projects can be ranked by <b>profitability index</b> (NPV per dollar invested), because the biggest NPV may eat the whole budget. Three projects, one budget.',
+  sl:[['bud','Budget ($ million)',2,12,1,6,v=>'$'+v+'m']],
+  out:V=>{const P=[['A',5,2.0],['B',3,1.8],['C',2,1.5],['D',4,0.8]];let rem=V.bud,tot=0,pick=[];[...P].sort((x,y)=>y[2]/y[1]-x[2]/x[1]).forEach(p=>{if(p[1]<=rem){rem-=p[1];tot+=p[2];pick.push(p[0])}});return `<p>Projects (cost, NPV, $m): A (5, 2.0), B (3, 1.8), C (2, 1.5), D (4, 0.8).</p><p>Ranking by NPV per dollar and filling the budget: <b>${pick.join(', ')||'none'}</b>, total NPV <b>$${tot.toFixed(1)}m</b>, unused $${rem}m.</p><p>Greedy ranking is a good guide, not always optimal. Check combinations when projects are lumpy.</p>`},
+  ch:V=>'',fm:'Profitability index = NPV / initial investment'}],
+ take:'Accept projects with positive NPV. When capital is rationed, rank by NPV per dollar.'},
+{id:'d12',title:'The Risk Analysis Room',topic:'Sensitivity and break-even',cast:['Diego Ramos|Analyst','Mei Zhou|Partner','Lukas Meyer|Banker','Jordan Walker|CFO'],
+ intro:'The numbers in a forecast are guesses. Diego tests which guess matters most.',
+ beats:[
+ {who:0,say:'<b>Sensitivity analysis</b> changes one input at a time and watches NPV. <b>Break-even</b> finds the input value where NPV hits zero. Here: price, units sold and unit cost for a 5-year product at 10%, with a $2m investment.',
+  sl:[['p','Selling price ($)',20,60,1,40,v=>'$'+v],['u','Units sold per year (thousand)',20,120,5,60,v=>v+'k'],['vc','Variable cost per unit ($)',10,40,1,25,v=>'$'+v],['fc','Fixed cost per year ($ thousand)',100,800,25,300,v=>US(v*1000)]],
+  out:V=>{const A=(1-Math.pow(1.1,-5))/0.1,npv=(p,u,vc)=>-2000+((p-vc)*u-V.fc)*0.75*A+400*0.25*A;const n=npv(V.p,V.u,V.vc);let bu=null;for(let u=1;u<400;u+=0.5)if(npv(V.p,u,V.vc)>=0){bu=u;break}return `<p>NPV: <b>${US(n*1000)}</b>${n>0?'':' (negative)'}.</p><p>Break-even units: <b>${bu?bu.toFixed(0)+'k':'beyond range'}</b> a year at this price.</p><p>A 10% fall in price changes NPV by ${US((npv(V.p*0.9,V.u,V.vc)-n)*1000)}. A 10% fall in units: ${US((npv(V.p,V.u*0.9,V.vc)-n)*1000)}.</p>`},
+  ch:V=>{const A=(1-Math.pow(1.1,-5))/0.1,npv=(p,u,vc)=>-2000+((p-vc)*u-V.fc)*0.75*A+400*0.25*A,a=[],b=[],c=[];for(let k=-30;k<=30;k+=5){a.push([k,npv(V.p*(1+k/100),V.u,V.vc)]);b.push([k,npv(V.p,V.u*(1+k/100),V.vc)]);c.push([k,npv(V.p,V.u,V.vc*(1+k/100))])}return line([{pts:a,c:'#ffd166',l:'Price'},{pts:b,c:'#2ec4b6',l:'Units'},{pts:c,c:'#ff6b6b',l:'Unit cost'}],{xl:'Change in the input (%)',yf:v=>Math.round(v)+'k'})},
+  fm:'NPV = -investment + (after-tax operating cash flow) x annuity factor + depreciation tax shield. Here: 25% tax, straight-line depreciation of $400k a year.'}],
+ take:'The steepest line shows the input your decision depends on most. Check that one first.'},
+{id:'d13',title:'The Corporate Treasury',topic:'Working capital and the cash cycle',cast:['Emre Kaya|Treasurer','Abena Mensah|Trader','Rohan Mehta|Risk Manager','Freja Lindqvist|Analyst'],
+ intro:'The company is profitable but short of cash. Emre explains why growing sales can drain the bank account.',
+ beats:[
+ {who:0,say:'The <b>cash conversion cycle</b> is how long cash is tied up: days to sell inventory, plus days to collect from customers, minus days you take to pay suppliers. Shorten it and you free cash.',
+  sl:[['inv','Days inventory sits',10,120,5,60,v=>v+' days'],['rec','Days to collect from customers',10,90,5,45,v=>v+' days'],['pay','Days to pay suppliers',10,90,5,35,v=>v+' days'],['s','Yearly sales ($ million)',50,500,10,200,v=>'$'+v+'m']],
+  out:V=>{const c=V.inv+V.rec-V.pay;return `<p>Cash conversion cycle: ${V.inv} + ${V.rec} - ${V.pay} = <b>${c} days</b>.</p><p>Cash tied up per day of cycle is about $${(V.s/365).toFixed(2)}m, so roughly <b>$${(c*V.s/365).toFixed(1)}m</b> is locked in working capital (using sales as a rough measure).</p><p>Cut collection by 10 days and you free about <b>$${(10*V.s/365).toFixed(1)}m</b>.</p>`},
+  ch:V=>'',fm:'Cash conversion cycle = days inventory + days receivable - days payable'},
+ {who:1,say:'Abena adds growth. Sales up means more inventory and more receivables, paid before the cash arrives. Grow faster and the funding gap widens even when each sale is profitable.',
+  sl:[['g','Sales growth next year',0,60,5,25,v=>v+'%'],['cc','Cash conversion cycle (days)',10,150,5,70,v=>v+' days']],
+  out:V=>{const s=200,ext=s*V.g/100*V.cc/365;return `<p>Sales rise from $200m to $${(s*(1+V.g/100)).toFixed(0)}m.</p><p>Extra cash tied up in working capital: <b>$${ext.toFixed(1)}m</b>.</p><p>That money must come from profits, a short-term loan or equity. A shorter cycle makes growth cheaper.</p>`},
+  ch:V=>{const a=[];for(let g=0;g<=60;g+=5)a.push([g,200*g/100*V.cc/365]);return line([{pts:a,c:'#ffd166',l:'Extra cash needed ($m)'}],{xl:'Sales growth (%)',yf:v=>'$'+v.toFixed(0)+'m',y0:0,marks:[[V.g,200*V.g/100*V.cc/365]]})},
+  fm:'Extra working capital = change in sales x cash conversion cycle / 365 (a rough guide)'}],
+ take:'Profit is not cash. Shorten the cash cycle to fund growth without borrowing more.'}
 ];
 // ---------- UI ----------
 let cur=null,bi=0,V={};
