@@ -11,7 +11,7 @@
 .card{background:#101a2f;border:1px solid #22304d;border-radius:12px;padding:12px}.sls label{display:block;margin-bottom:12px;font-size:14px;color:#cfd9ee}.val{float:right;color:#ffd166;font-weight:700}input[type=range]{width:100%;accent-color:#2ec4b6}
 .out{background:#0b1426;border-radius:10px;padding:4px 12px;margin-top:6px}.out p{margin:8px 0}.src{font-size:12px;color:#8fa3c7}.chart{width:100%;height:auto;margin-top:8px}
 .fm{margin:10px 0;color:#9fb2d6}.fm summary{cursor:pointer}.take{background:#10302d;border:1px solid #2ec4b6;border-radius:10px;padding:10px 14px;margin-top:12px}
-footer{text-align:center;color:#6f82a8;font-size:12px;margin:26px 0 10px}</style></head><body><div id="app"></div>
+.sec{color:#2ec4b6;font-size:15px;text-transform:uppercase;letter-spacing:.6px;margin:20px 0 4px;padding-top:10px;border-top:1px solid #22304d}footer{text-align:center;color:#6f82a8;font-size:12px;margin:26px 0 10px}</style></head><body><div id="app"></div>
 <footer>&copy; 2026 Jitendra Aswani. All rights reserved. Original teaching material; copying or redistribution without permission is not allowed.<br>Market data: US Treasury, FRED (St. Louis Fed). For learning only, not investment advice.</footer>
 <script>window.IMGBASE=location.protocol==='file:'?'':'../';</script><script>
 const $=(s,r=document)=>r.querySelector(s);
@@ -20,7 +20,7 @@ const US2=x=>'$'+x.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
 const P1=x=>x.toFixed(1)+'%',P2=x=>x.toFixed(2)+'%',N0=x=>String(Math.round(x)),N1=x=>(+x).toFixed(1),N2=x=>(+x).toFixed(2),YR=x=>x+(x==1?' year':' years');
 const pmt=(L,r,n)=>r?L*r/(1-Math.pow(1+r,-n)):L/n;
 function bond(face,cr,y,n,f){const c=face*cr/f,i=y/f,N=Math.round(n*f);let p=0,d=0;for(let t=1;t<=N;t++){const cf=c+(t==N?face:0),pv=cf/Math.pow(1+i,t);p+=pv;d+=t*pv}return{p,mac:d/p/f}}
-const IMG={d1:'61-d1_base.jpg',d2:'107-d2_base.jpg',d3:'111-d3_base.jpg',d4:'118-d4_base.jpg',d5:'123-d5_base.jpg',d6:'128-d6_base.jpg',d7:'143-d7_base.jpg',d8:'139-d8_base.jpg',d9:'139-d8_base.jpg',d10:'111-d3_base.jpg',d11:'143-d7_base.jpg',d12:'123-d5_base.jpg',d13:'118-d4_base.jpg',d14:'118-d4_base.jpg',d15:'139-d8_base.jpg'};
+const IMG={d1:'61-d1_base.jpg',d2:'107-d2_base.jpg',d3:'111-d3_base.jpg',d4:'118-d4_base.jpg',d5:'123-d5_base.jpg',d6:'128-d6_base.jpg',d7:'143-d7_base.jpg',d8:'139-d8_base.jpg',d9:'139-d8_base.jpg',d10:'111-d3_base.jpg',d11:'143-d7_base.jpg',d12:'123-d5_base.jpg',d13:'118-d4_base.jpg',d14:'118-d4_base.jpg',d15:'139-d8_base.jpg',i1:'123-d5_base.jpg',i2:'128-d6_base.jpg',i3:'128-d6_base.jpg',i4:'143-d7_base.jpg',i5:'118-d4_base.jpg'};
 const BASE=(window.IMGBASE||'');
 function line(series,o){const W=640,H=260,m={l:56,r:16,t:14,b:38};let xs=[],ys=[];series.forEach(s=>s.pts.forEach(p=>{xs.push(p[0]);ys.push(p[1])}));
 const x0=o.x0!=null?o.x0:Math.min(...xs),x1=Math.max(...xs),y0=o.y0!=null?o.y0:Math.min(...ys),y1=Math.max(...ys)*1.05||1;
@@ -48,8 +48,9 @@ let UPD=null;
 fetch('https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/'+new Date().getFullYear()+'/all?type=daily_treasury_yield_curve&field_tdr_date_value='+new Date().getFullYear()+'&page&_format=csv').then(r=>r.text()).then(t=>{const L=t.trim().split('\n'),H=L[0].replace(/"/g,'').split(','),R=L[1].split(',');const y=TEN.map(k=>parseFloat(R[H.indexOf(k)]));if(y.every(v=>v>0&&v<20)){const d=R[0].split('/');TD={asof:new Date(+d[2],d[0]-1,d[1]).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}),live:true,y};if(UPD)UPD()}}).catch(()=>{});
 const srcNote=()=>TD.live?`<p class="src">Live from the US Treasury, latest close ${TD.asof}.</p>`:`<p class="src">Recent real data from the US Treasury, close of ${TD.asof} (live feed not reachable right now).</p>`;
 const TN=n=>{const x=TX;for(let k=1;k<x.length;k++)if(n<=x[k])return TD.y[k-1]+(TD.y[k]-TD.y[k-1])*(n-x[k-1])/(x[k]-x[k-1]);return TD.y[x.length-1]};const M=x=>(x<0?'-':'')+'$'+Math.abs(x).toFixed(1)+'m';const y10=()=>TD.y[8];
+const T=(n,dy)=>{const y=y10()/100,c=y,b=bond(1000,c,y,n,1).p,u=1000/b,y2=y+dy;let v=0;for(let t=1;t<=Math.min(n,8);t++)v+=1000*c*Math.pow(1+y2,8-t);if(n>8)v+=bond(1000,c,y2,n-8,1).p;else v+=1000*Math.pow(1+y2,8-n);return u*v};
 const MODS=[
-{id:'d1',title:'The Wealth Adviser\'s Lounge',topic:'Time value of money',cast:['Desmond Clarke|Client','Ingrid Larsen|Wealth Adviser','Kenji Watanabe|Accountant','Lucia Herrera|Junior Analyst'],
+{sec:'Corporate finance',id:'d1',title:'The Wealth Adviser\'s Lounge',topic:'Time value of money',cast:['Desmond Clarke|Client','Ingrid Larsen|Wealth Adviser','Kenji Watanabe|Accountant','Lucia Herrera|Junior Analyst'],
  intro:'A dollar today is worth more than a dollar next year. Ingrid will show Desmond why, and how fast the gap grows.',
  beats:[
  {who:1,say:'Desmond has money to invest. Ingrid starts simple: <b>money you invest earns interest, and then that interest earns interest too.</b> That second part is compounding. Drag the sliders and watch the two lines pull apart.',
@@ -287,13 +288,82 @@ const MODS=[
   sl:[['up','Value if things go well ($m)',110,200,5,160,v=>'$'+v+'m'],['dn','Value if things go badly ($m)',20,100,5,60,v=>'$'+v+'m'],['cost','Cost to invest ($m)',80,120,5,100,v=>'$'+v+'m']],
   out:V=>{const r=0.1,now=0.5*(V.up+V.dn)/(1+r)-V.cost,wait=0.5*Math.max(V.up-V.cost,0)/(1+r);return `<p>Invest today: NPV = <b>$${now.toFixed(1)}m</b>.</p><p>Wait a year and invest only if things go well: NPV = <b>$${wait.toFixed(1)}m</b>.</p><p>${wait>now?'Waiting wins. You skip the bad outcome and pay the cost only when it is worth it.':'Investing now wins. The upside is large enough, or the downside small enough, that waiting gives up too much.'}</p>`},
   ch:V=>'',fm:'Option to wait: invest only in the scenario where value exceeds cost'}],
- take:'Flexibility has value. Abandoning, expanding or waiting are options that standard NPV leaves out, and the more uncertain the future, the more they are worth.'}
+ take:'Flexibility has value. Abandoning, expanding or waiting are options that standard NPV leaves out, and the more uncertain the future, the more they are worth.'},
+{sec:'Investments: concepts from Bodie, Kane and Marcus',id:'i1',title:'The Allocation Meeting',topic:'Risk, return and how much to put at risk (Bodie, Kane, Marcus, Ch. 5-6)',cast:['Chen Mei-Ling|Fund Manager','Pieter de Vries|Analyst','Thabo Nkosi|Pension Trustee','Siti Rahma|Risk Analyst'],
+ intro:'Thabo has savings to invest. Before choosing stocks, the first decision is simpler: how much goes into the risky pot and how much stays safe?',
+ beats:[
+ {who:1,say:'Split your money between a risky portfolio and a safe asset (Treasury bills). The mix lies on the <b>capital allocation line</b>. Its slope is the <b>Sharpe ratio</b>: extra return per unit of risk. Today\'s 3-month Treasury bill rate is the safe return.',
+  sl:[['pr','Extra return the risky portfolio offers over bills',2,10,0.25,5.5,P2],['sd','Risk of the risky portfolio (st dev)',10,30,1,18,v=>v+'%'],['y','Share of money in the risky portfolio',0,150,5,60,v=>v+'%']],
+  out:V=>{const rf=TD.y[1],y=V.y/100,E=rf+y*V.pr,s=y*V.sd;return srcNote()+`<p>Safe rate (3-month bill): <b>${P2(rf)}</b>. Sharpe ratio: ${N2(V.pr/V.sd)}.</p><p>With ${V.y}% risky: expected return <b>${P2(E)}</b>, risk <b>${s.toFixed(1)}%</b>.</p><p>${V.y>100?'Above 100% means borrowing at the safe rate to buy more of the risky portfolio.':'The rest sits in bills.'} Every extra 1% of risk buys ${N2(V.pr/V.sd)}% of extra return.</p>`},
+  ch:V=>{const rf=TD.y[1];return line([{pts:[[0,rf],[V.sd*1.5,rf+1.5*V.pr]],c:'#2ec4b6',l:'Capital allocation line'}],{xl:'Risk (st dev, %)',yf:v=>v.toFixed(0)+'%',xf:v=>v.toFixed(0),y0:0,marks:[[V.y/100*V.sd,rf+V.y/100*V.pr]]})},
+  fm:'E(rp) = rf + y x (E(rrisky) - rf);  sd(p) = y x sd(risky);  Sharpe = (E(r) - rf) / sd'},
+ {who:2,say:'How much risk is right depends on <b>risk aversion</b>. The more a person dislikes bumpiness, the less they hold in the risky portfolio. The best share is the extra return divided by (risk aversion x variance).',
+  sl:[['A','Risk aversion (2 = bold, 8 = cautious)',1,10,0.5,4,N1],['pr','Extra return of the risky portfolio',2,10,0.25,5.5,P2],['sd','Risk of the risky portfolio',10,30,1,18,v=>v+'%']],
+  out:V=>{const y=V.pr/100/(V.A*Math.pow(V.sd/100,2));return `<p>Best share in the risky portfolio: ${P2(V.pr)} / (${N1(V.A)} x ${N2(Math.pow(V.sd/100,2))}) = <b>${(y*100).toFixed(0)}%</b>.</p><p>${y>1?'Above 100%: this investor would borrow to invest.':'A more cautious investor keeps more in bills.'}</p><p>Try raising risk aversion. The share falls, but never to zero while the extra return is positive.</p>`},
+  ch:V=>{const a=[];for(let A=1;A<=10;A+=0.5)a.push([A,100*V.pr/100/(A*Math.pow(V.sd/100,2))]);return line([{pts:a,c:'#ffd166',l:'Best risky share (%)'}],{xl:'Risk aversion',yf:v=>v.toFixed(0)+'%',xf:v=>v.toFixed(0),y0:0,marks:[[V.A,100*V.pr/100/(V.A*Math.pow(V.sd/100,2))]]})},
+  fm:'y* = (E(r) - rf) / (A x variance)'}],
+ take:'Decide how much risk you can bear first, then how to split between a risky portfolio and safe assets. The Sharpe ratio is the price of risk.'},
+{id:'i2',title:'The Portfolio Lab',topic:'Efficient diversification and the efficient frontier (Ch. 7)',cast:['Anika Rao|Quant','Liam Foster|Portfolio Manager','Andres Vargas|Private Client','Salma Idrissi|Associate'],
+ intro:'Anika has two assets, stocks and bonds. She wants the best mix, and she says the answer is not a guess. It is a curve.',
+ beats:[
+ {who:0,say:'Every mix of stocks and bonds sits on a curve: the <b>efficient frontier</b> of those two assets. The lowest point is the <b>minimum-variance portfolio</b>. The lower the correlation, the more the curve bends left and the more risk you remove.',
+  sl:[['rho','Correlation between stocks and bonds',-0.5,1,0.1,0.2,N1],['w','Share in stocks',0,100,5,50,v=>v+'%']],
+  out:V=>{const sA=20,sB=8,rA=10,rB=5,r=V.rho,w=V.w/100,sp=Math.sqrt(w*w*sA*sA+(1-w)*(1-w)*sB*sB+2*w*(1-w)*r*sA*sB),wm=(sB*sB-r*sA*sB)/(sA*sA+sB*sB-2*r*sA*sB),wmc=Math.min(1,Math.max(0,wm));return `<p>Stocks: return ${rA}%, risk ${sA}%. Bonds: return ${rB}%, risk ${sB}%.</p><p>With ${V.w}% stocks: return <b>${(w*rA+(1-w)*rB).toFixed(2)}%</b>, risk <b>${sp.toFixed(1)}%</b>.</p><p>The lowest-risk mix holds about <b>${(wmc*100).toFixed(0)}%</b> in stocks.</p>`},
+  ch:V=>{const sA=20,sB=8,rA=10,rB=5,pts=[];for(let k=0;k<=100;k+=2){const w=k/100;pts.push([Math.sqrt(w*w*sA*sA+(1-w)*(1-w)*sB*sB+2*w*(1-w)*V.rho*sA*sB),w*rA+(1-w)*rB])}const w=V.w/100;return line([{pts,c:'#ffd166',l:'Frontier of two assets'}],{xl:'Risk (st dev, %)',yf:v=>v.toFixed(1)+'%',xf:v=>v.toFixed(0),marks:[[Math.sqrt(w*w*sA*sA+(1-w)*(1-w)*sB*sB+2*w*(1-w)*V.rho*sA*sB),w*rA+(1-w)*rB]]})},
+  fm:'Risk of a mix = square root of (w1^2 s1^2 + w2^2 s2^2 + 2 w1 w2 x correlation x s1 x s2)'},
+ {who:1,say:'Add a safe asset and the best risky mix becomes unique: the <b>tangency portfolio</b>, the one with the highest Sharpe ratio. Everyone holds it, mixed with bills to suit their taste.',
+  sl:[['rho','Correlation between stocks and bonds',-0.5,1,0.1,0.2,N1],['rf','Safe rate',0,6,0.25,4,P2]],
+  out:V=>{const sA=20,sB=8,rA=10,rB=5,r=V.rho,eA=rA-V.rf,eB=rB-V.rf,num=eA*sB*sB-eB*r*sA*sB,den=eA*sB*sB+eB*sA*sA-(eA+eB)*r*sA*sB,w=num/den,E=w*rA+(1-w)*rB,s=Math.sqrt(w*w*sA*sA+(1-w)*(1-w)*sB*sB+2*w*(1-w)*r*sA*sB);return `<p>Best risky mix: <b>${(w*100).toFixed(0)}%</b> stocks, ${(100-w*100).toFixed(0)}% bonds.</p><p>It returns ${E.toFixed(2)}% with risk ${s.toFixed(1)}%. Sharpe ratio: <b>${N2((E-V.rf)/s)}</b>.</p><p>${w<0||w>1?'The best mix involves a short position in one asset.':'Mixing this portfolio with bills gives every investor a point on the straight line.'}</p>`},
+  ch:V=>{const sA=20,sB=8,rA=10,rB=5,pts=[];for(let k=0;k<=100;k+=2){const w=k/100;pts.push([Math.sqrt(w*w*sA*sA+(1-w)*(1-w)*sB*sB+2*w*(1-w)*V.rho*sA*sB),w*rA+(1-w)*rB])}const eA=rA-V.rf,eB=rB-V.rf,w=(eA*sB*sB-eB*V.rho*sA*sB)/(eA*sB*sB+eB*sA*sA-(eA+eB)*V.rho*sA*sB),s=Math.sqrt(w*w*sA*sA+(1-w)*(1-w)*sB*sB+2*w*(1-w)*V.rho*sA*sB),E=w*rA+(1-w)*rB;return line([{pts,c:'#ffd166',l:'Frontier'},{pts:[[0,V.rf],[s*1.6,V.rf+1.6*(E-V.rf)]],c:'#2ec4b6',l:'Line from the safe rate'}],{xl:'Risk (st dev, %)',yf:v=>v.toFixed(0)+'%',xf:v=>v.toFixed(0),y0:0,marks:[[s,E]]})},
+  fm:'Tangency weight in A = [(EA-rf) sB^2 - (EB-rf) rho sA sB] / [(EA-rf) sB^2 + (EB-rf) sA^2 - (EA-rf+EB-rf) rho sA sB]'}],
+ take:'Diversify across assets that do not move together. With a safe asset, one risky mix is best for everyone; only the amount of it changes.'},
+{id:'i3',title:'The Quant Desk',topic:'Index models, CAPM and multifactor models (Ch. 8-10)',cast:['Anika Rao|Quant','Salma Idrissi|Associate','Liam Foster|Portfolio Manager','Andres Vargas|Private Client'],
+ intro:'Anika splits every stock\'s risk into what comes from the market and what is unique to the company.',
+ beats:[
+ {who:0,say:'The <b>index model</b> says a stock\'s return is: alpha, plus beta times the market\'s return, plus company-specific noise. Market risk cannot be diversified away. Company-specific risk can. <b>R-squared</b> is the share of risk that comes from the market.',
+  sl:[['b','Beta',0.3,2,0.1,1.2,N1],['se','Company-specific risk (st dev)',5,40,1,20,v=>v+'%'],['a','Alpha (extra return per year)',-4,4,0.5,0,v=>v+'%']],
+  out:V=>{const sm=16,sys=V.b*V.b*sm*sm,tot=sys+V.se*V.se,r2=sys/tot;return `<p>Market risk assumed: ${sm}%.</p><p>Total risk of the stock: <b>${Math.sqrt(tot).toFixed(1)}%</b>. Share from the market (R-squared): <b>${(r2*100).toFixed(0)}%</b>.</p><p>The other ${(100-r2*100).toFixed(0)}% is company-specific and disappears in a diversified portfolio.</p>`},
+  ch:V=>{const dots=[[-8,0.7],[-6,-0.9],[-4,0.4],[-2,-0.6],[0,1],[2,-1],[4,0.5],[6,-0.4],[8,0.9],[10,-0.8],[12,0.3],[-10,-0.3]].map(q=>[q[0],V.a+V.b*q[0]+q[1]*V.se*0.6,'#6ea8fe']);return line([{pts:[[-12,V.a-12*V.b],[12,V.a+12*V.b]],c:'#ffd166',l:'Fitted line (slope = beta)'}],{xl:'Market return (%)',yf:v=>v.toFixed(0)+'%',xf:v=>v.toFixed(0),marks:dots})},
+  fm:'r(stock) = alpha + beta x r(market) + e;  R-squared = beta^2 s(market)^2 / total variance'},
+ {who:1,say:'CAPM uses one factor, the market. <b>Arbitrage pricing theory (APT)</b> allows several. A stock\'s required return is the safe rate plus its sensitivity to each factor times that factor\'s reward. Set the stock\'s exposure to inflation surprise and to growth.',
+  sl:[['b1','Sensitivity to economic growth',-0.5,2,0.1,1,N1],['b2','Sensitivity to inflation surprise',-1.5,1.5,0.1,-0.5,N1],['p1','Reward for growth risk',1,8,0.25,5,P2],['p2','Reward for inflation risk',-4,4,0.25,-1.5,P2]],
+  out:V=>{const rf=TD.y[1],r=rf+V.b1*V.p1+V.b2*V.p2;return srcNote()+`<p>Required return = ${P2(rf)} + ${N1(V.b1)} x ${P2(V.p1)} + (${N1(V.b2)}) x (${P2(V.p2)}) = <b>${P2(r)}</b>.</p><p>With one factor (the market) this is CAPM. Extra factors let you price risks that the market index alone misses.</p>`},
+  ch:V=>'',fm:'E(r) = rf + b1 x RP1 + b2 x RP2 + ...'}],
+ take:'Split risk into market and company-specific parts. Only the market part is rewarded. Several factors can explain returns better than one.'},
+{id:'i4',title:'The Behavioural Lab',topic:'Behavioural finance (Ch. 12)',cast:['Linh Tran|Research Associate','Marlon Brown|Portfolio Manager','Kasia Nowak|Equity Analyst','Paolo Reyes|Company CFO'],
+ intro:'Textbook investors are calm and rational. Linh studies real ones.',
+ beats:[
+ {who:0,say:'People feel a loss roughly twice as strongly as an equal gain. This is <b>loss aversion</b>. Offer a coin flip: win some amount or lose $100. Find how much you must be offered before the bet feels fair.',
+  sl:[['lam','How much more a loss hurts than a gain',1,4,0.25,2.25,v=>N2(v)+'x'],['win','Amount you could win ($)',50,400,10,150,v=>'$'+v]],
+  out:V=>{const u=0.5*V.win-V.lam*0.5*100;return `<p>A fair bet on paper: win $${V.win} or lose $100, 50/50. Expected profit <b>$${(0.5*V.win-50).toFixed(0)}</b>.</p><p>Felt value for this person: <b>${u>0?'+':''}${u.toFixed(0)}</b>. They ${u>0?'take':'turn down'} the bet.</p><p>Break-even win for this person: <b>$${(V.lam*100).toFixed(0)}</b>. A rational investor would accept anything above $100.</p>`},
+  ch:V=>{const a=[];for(let x=-100;x<=100;x+=10)a.push([x,x>=0?x:V.lam*x]);return line([{pts:a,c:'#ffd166',l:'How gains and losses feel'}],{xl:'Money gained or lost ($)',yf:v=>v.toFixed(0),xf:v=>v.toFixed(0)})},
+  fm:'Felt value = gain if gain >= 0;  loss x lambda if loss'},
+ {who:1,say:'<b>Overconfidence</b> makes people trade too much. Every trade costs money, and the average trader does not pick better than the market. Compare a buy-and-hold investor with an active one who trades more and pays costs.',
+  sl:[['to','Share of portfolio traded each year',0,300,10,100,v=>v+'%'],['c','Cost of a trade (spread and fees), each way',0.1,1,0.05,0.4,P2]],
+  out:V=>{const g=8,drag=V.to/100*2*V.c,n=g-drag,f=r=>10000*Math.pow(1+r/100,20);return `<p>Both earn ${g}% before costs.</p><p>Trading drag: ${V.to}% turnover x 2 x ${P2(V.c)} = <b>${P2(drag)}</b> a year.</p><p>$10,000 over 20 years: buy-and-hold <b>${US(f(g))}</b>, active trader <b>${US(f(n))}</b>.</p>`},
+  ch:V=>{const a=[],b=[],g=8,n=g-V.to/100*2*V.c;for(let t=0;t<=20;t+=2){a.push([t,10000*Math.pow(1+g/100,t)/1000]);b.push([t,10000*Math.pow(1+n/100,t)/1000])}return line([{pts:a,c:'#2ec4b6',l:'Buy and hold'},{pts:b,c:'#ff6b6b',l:'Active trader'}],{xl:'Years',yf:v=>'$'+v.toFixed(0)+'k',y0:0})},
+  fm:'Net return = gross return - turnover x 2 x cost per trade'}],
+ take:'Real investors fear losses more than they enjoy gains and trade too much. Knowing this helps explain bubbles, and helps you avoid the same traps.'},
+{id:'i5',title:'The Fixed Income Desk',topic:'Managing bond portfolios: convexity and immunization (Ch. 14-16)',cast:['Emre Kaya|Treasurer','Abena Mensah|Trader','Rohan Mehta|Risk Manager','Freja Lindqvist|Analyst'],
+ intro:'Duration gives a quick estimate of a bond\'s price change. Rohan asks what happens when rates move a lot, and how a pension fund can lock in a payout.',
+ beats:[
+ {who:2,say:'Duration is a straight-line guess. The true price-yield curve bends. That bend is <b>convexity</b>, and it is good for the holder: prices rise more than the line says when yields fall, and fall less when yields rise. Start from the real 10-year Treasury yield.',
+  sl:[['n','Years to maturity',5,30,1,20,YR],['dy','Change in yield',-3,3,0.25,2,v=>(v>0?'+':'')+P2(v)]],
+  out:V=>{const y=y10()/100,c=y,h=0.0001,P=bond(1000,c,y,V.n,1).p,Pu=bond(1000,c,y+h,V.n,1).p,Pd=bond(1000,c,y-h,V.n,1).p,D=-(Pu-Pd)/(2*h*P),C=(Pu+Pd-2*P)/(P*h*h),d=V.dy/100,Pa=bond(1000,c,y+d,V.n,1).p,e1=-D*d*100,e2=(-D*d+0.5*C*d*d)*100,act=(Pa/P-1)*100;return srcNote()+`<p>A ${V.n}-year bond with coupon = yield of ${P2(y*100)}. Modified duration ${N1(D)}, convexity ${N0(C)}.</p><p>Yield change ${(V.dy>0?'+':'')+P2(V.dy)}:<br>Duration only: <b>${e1.toFixed(1)}%</b><br>Duration plus convexity: <b>${e2.toFixed(1)}%</b><br>Actual: <b>${act.toFixed(1)}%</b></p><p>Convexity closes most of the gap on big moves.</p>`},
+  ch:V=>{const y=y10()/100,c=y,h=0.0001,P=bond(1000,c,y,V.n,1).p,Pu=bond(1000,c,y+h,V.n,1).p,Pd=bond(1000,c,y-h,V.n,1).p,D=-(Pu-Pd)/(2*h*P),a=[],b=[];for(let d=-3;d<=3;d+=0.25){a.push([d,bond(1000,c,y+d/100,V.n,1).p/P*100-100]);b.push([d,-D*d])}return line([{pts:a,c:'#ffd166',l:'Actual'},{pts:b,c:'#6ea8fe',l:'Duration line',dash:1}],{xl:'Change in yield (%)',yf:v=>v.toFixed(0)+'%',xf:v=>v.toFixed(0),marks:[[V.dy,bond(1000,c,y+V.dy/100,V.n,1).p/P*100-100]]})},
+  fm:'Price change is about - D x dy + 1/2 x convexity x dy^2'},
+ {who:1,say:'A fund owes $1,000 (grown at today\'s yield) in 8 years. Rates jump right after it buys. Which bond keeps it whole? <b>Immunization</b> matches the bond\'s duration to the date the money is owed: price falls and reinvestment gains then offset each other.',
+  sl:[['n','Bond maturity you buy (coupon = yield)',2,25,1,10,YR],['dy','Yield change right after buying',-3,3,0.25,2,v=>(v>0?'+':'')+P2(v)]],
+  out:V=>{const f=T(V.n,V.dy/100),tg=T(V.n,0);const bz=bond(1000,y10()/100,y10()/100,V.n,1);return srcNote()+`<p>Target after 8 years with no rate change: <b>${US(tg)}</b>.</p><p>With the yield change, this bond delivers <b>${US(f)}</b> (${f>=tg?'+':''}${US(f-tg)}).</p><p>This bond\'s duration: ${N1(bz.mac)} years. The gap to the target is smallest when duration is near 8 years. Notice that a bond of about 10 years, not 8, has a duration of 8.</p>`},
+  ch:V=>{const a=[];for(let d=-3;d<=3;d+=0.5)a.push([d,T(V.n,d/100)]);const tg=T(V.n,0);return line([{pts:a,c:'#ffd166',l:'Value at year 8'},{pts:[[-3,tg],[3,tg]],c:'#8fa3c7',l:'Target',dash:1}],{xl:'Yield change (%)',yf:v=>'$'+Math.round(v),xf:v=>v.toFixed(0),marks:[[V.dy,T(V.n,V.dy/100)]]})},
+  fm:'Immunize: duration of assets = length of time until the liability is due'}],
+ take:'Duration is a first guess, convexity refines it. To fund a known future payment, match duration to the payment date.'}
 ];
 // ---------- UI ----------
 let cur=null,bi=0,V={};
 const app=$('#app');
 function home(){cur=null;let h=`<div class="hdr"><div class="brand">Deal Street</div><div class="sub">The Briefing Room: corporate finance, explained in plain English</div></div><div class="list">`;
-MODS.forEach((m,i)=>{h+=`<button class="dl" onclick="openMod(${i})"><span class="dn">${i+1}</span><span class="dt"><b>${m.title}</b><small>${m.topic}</small></span><span class="dg">Enter</span></button>`});
+let ls=null;MODS.forEach((m,i)=>{const sc=m.sec||ls||'Corporate finance';if(sc!==ls){h+=`<h2 class="sec">${sc}</h2>`;ls=sc}h+=`<button class="dl" onclick="openMod(${i})"><span class="dn">${i+1}</span><span class="dt"><b>${m.title}</b><small>${m.topic}</small></span><span class="dg">Enter</span></button>`});
 h+=`</div><p class="hint">Each room is a short story. Read what the characters say, then drag the sliders to see the idea at work. No quizzes, no scores.</p>`;app.innerHTML=h;scrollTo(0,0)}
 function openMod(i){cur=MODS[i];bi=-1;draw()}
 function draw(){const m=cur;const intro=bi<0;const b=intro?null:m.beats[bi];const who=intro?-1:b.who;
