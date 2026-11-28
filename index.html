@@ -300,13 +300,13 @@ function calc(s){let i=0;const pk=()=>s[i];
  function mul(){let v=pw();while(pk()==='*'||pk()==='/'){const o=s[i++];const r=pw();v=o==='*'?v*r:v/r}return v}
  function add(){let v=mul();while(pk()==='+'||pk()==='-'){const o=s[i++];const r=mul();v=o==='+'?v+r:v-r}return v}
  const v=add();if(i<s.length)throw 0;return v}
-const TOPIC='ds-393521d57deba156a7424363';
+const SB_URL='https://txpyghwuihuuobwksglh.supabase.co/rest/v1/results',SB_KEY='sb_publishable_Mz5bPrCl9Fw-GOs48KyAlA_0i-9Jfim';
 const SEC=90, MAXV=2;
 const $=s=>document.querySelector(s);
 let user=null, viol=[], locked=false, started=false, score=0, streak=0, dealI=0, qI=0, qs=[], t=SEC, timer=null, answered=false, hints={}, totals={}, attempts={}, t0=0, screen='entry';
 const FORMULAS=[['Future value','FV = PV (1+r)^n'],['Present value','PV = FV / (1+r)^n'],['Effective annual rate','EAR = (1 + APR/m)^m - 1'],['Solve for rate','r = (FV/PV)^(1/n) - 1'],['Perpetuity','PV = C / r'],['Growing perpetuity','PV = C1 / (r - g)'],['Annuity','PV = C [1 - (1+r)^-n] / r'],['Bond price','P = C [1-(1+y)^-n]/y + F/(1+y)^n'],['Current yield','Coupon / Price'],['Zero yield','y = (F/P)^(1/n) - 1'],['Macaulay duration','D = sum[t x PV(CFt)] / P'],['Price change','dP = - D_mod x dy x P (D_mod = D/(1+y))'],['Real rate','1+real = (1+nominal)/(1+inflation)'],['Expected return','E(r) = sum p x r'],['Std deviation','sigma = sqrt(sum p (r-E)^2)'],['Portfolio return','w1 r1 + w2 r2'],['Portfolio variance','w1^2 s1^2 + w2^2 s2^2 + 2 w1 w2 rho s1 s2'],['Beta','beta = rho x s_i / s_m'],['CAPM','E(r) = rf + beta (rm - rf)'],['Alpha','E(r) - CAPM return'],['Gordon model','P0 = D1 / (r - g)'],['Two-stage','P0 = D1/(1+r) + (D2+P2)/(1+r)^2'],['PVGO','P = EPS1/r + PVGO']];
 function code(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return ('00000000'+(h>>>0).toString(16)).slice(-8).toUpperCase()}
-function post(ev,extra){if(!user)return;const p=Object.assign({ev,name:user.name,email:user.email,at:new Date().toISOString(),warn:viol.length,locked:locked},extra||{});try{fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:JSON.stringify(p),keepalive:true}).catch(()=>{})}catch(e){}}
+function post(ev,extra){if(!user)return;const p=Object.assign({ev,name:user.name,email:user.email,at:new Date().toISOString(),warn:viol.length,locked:locked},extra||{});try{fetch(SB_URL,{method:'POST',headers:{'apikey':SB_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({payload:p}),keepalive:true}).catch(()=>{})}catch(e){}}
 function guard(){
  const flag=why=>{if(!started||locked)return;viol.push(why);post('warn',{why});if(viol.length>=MAXV){locked=true;clearInterval(timer);post('locked',{score})}render()};
  document.addEventListener('visibilitychange',()=>{if(document.hidden)flag('You left the game tab.')});
