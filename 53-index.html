@@ -1,0 +1,368 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deal Street</title><link rel="icon" type="image/png" href="data:image/png;base64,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"><meta name="robots" content="noindex">
+<meta name="description" content="Deal Street: a corporate finance deal game.">
+<style>html,body{margin:0;background:#0b1220;color:#e8edf5;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+.pg{max-width:900px;margin:0 auto;padding:18px 12px}.pg h1{margin:6px 0 2px;font-size:30px;color:#ffd166}.pg .sub{opacity:.8;margin:0 0 14px}
+.dsx-credit{margin:14px 0 6px;text-align:center;font-size:13px;font-weight:600;opacity:.85}.dsx-note{text-align:center;font-size:12px;opacity:.6;margin-bottom:20px}
+html, body, #root { margin: 0; min-height: 100%; }
+
+.dsx *{box-sizing:border-box}
+.dsx{margin:0;background:#0b1220;color:#e8edf5;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;-webkit-user-select:none;user-select:none;min-height:70vh;border-radius:12px;overflow:hidden;position:relative}
+.dsx .wrap{max-width:900px;margin:0 auto;padding:0 0 40px}
+.dsx .hud{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 12px;background:#111a2e;font-size:13px;position:sticky;top:0;z-index:5;border-bottom:1px solid #22304d}
+.dsx .hud b{color:#ffd166}
+.dsx .bar{height:4px;background:#22304d}
+.dsx .bar i{display:block;height:100%;background:#2ec4b6;width:0;transition:width .3s}
+.dsx .stage{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+.dsx .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.dsx .tag{position:absolute;bottom:3%;transform:translateX(-50%);background:rgba(8,14,28,.82);border:1px solid #3b4d73;border-radius:6px;padding:2px 7px;font-size:clamp(9px,2.1vw,13px);text-align:center;white-space:nowrap;line-height:1.25}
+.dsx .tag small{display:block;color:#9fb0d0;font-size:.82em}
+.dsx .tag.on{border-color:#ffd166;background:rgba(60,45,5,.88);box-shadow:0 0 10px #ffd16688}
+.dsx .scenehead{padding:10px 14px;background:#0f1830}
+.dsx .scenehead h2{margin:0;font-size:17px}
+.dsx .scenehead p{margin:3px 0 0;color:#9fb0d0;font-size:13px}
+.dsx .say{margin:12px;padding:12px 14px;background:#f4f7fb;color:#0b1220;border-radius:14px;position:relative;font-size:16px;line-height:1.45;-webkit-user-select:none}
+.dsx .say:before{content:"";position:absolute;top:-9px;left:var(--px,50%);border:9px solid transparent;border-top:0;border-bottom-color:#f4f7fb;transform:translateX(-50%)}
+.dsx .say .who{font-weight:700;font-size:12px;color:#355;display:block;margin-bottom:3px}
+.dsx .cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 12px}
+.dsx .card{background:#16223c;border:2px solid #2d3f66;border-radius:12px;padding:14px 8px;font-size:17px;font-weight:600;color:#e8edf5;text-align:center;cursor:pointer;min-height:56px}
+.dsx .card.ok{background:#12633f;border-color:#2ec4b6}
+.dsx .card.bad{background:#6b1d2a;border-color:#e63946}
+.dsx .card.gone{opacity:.25;pointer-events:none}
+.dsx .card:disabled{cursor:default}
+.dsx .tools{display:flex;gap:8px;margin:12px;flex-wrap:wrap}
+.dsx .btn{background:#1d2c4d;border:1px solid #3b4d73;color:#e8edf5;border-radius:10px;padding:9px 12px;font-size:14px;cursor:pointer}
+.dsx .btn.pri{background:#2ec4b6;color:#032;border-color:#2ec4b6;font-weight:700}
+.dsx .btn[disabled]{opacity:.4}
+.dsx .panel{margin:0 12px 12px;padding:12px;background:#0f1830;border:1px solid #2d3f66;border-radius:10px;font-size:14px;line-height:1.5}
+.dsx .panel input{width:100%;padding:10px;font-size:16px;border-radius:8px;border:1px solid #3b4d73;background:#0b1220;color:#fff;-webkit-user-select:text;user-select:text}
+.dsx .why{margin:12px;padding:12px 14px;background:#0f1830;border-left:4px solid #ffd166;border-radius:8px;font-size:15px;line-height:1.55}
+.dsx .why .step{margin:4px 0}
+.dsx .ov{position:absolute;min-height:70vh;inset:0;background:#0b1220;z-index:20;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
+.dsx .box{max-width:460px;width:100%;background:#111a2e;padding:22px;border-radius:14px;border:1px solid #2d3f66}
+.dsx .box h1{margin:0 0 6px;font-size:22px}
+.dsx .box input{width:100%;padding:11px;margin:6px 0 10px;font-size:16px;border-radius:8px;border:1px solid #3b4d73;background:#0b1220;color:#fff;-webkit-user-select:text;user-select:text}
+.dsx .wm{position:absolute;inset:0;pointer-events:none;z-index:9;opacity:.07;font-size:22px;font-weight:700;transform:rotate(-24deg);display:flex;flex-wrap:wrap;gap:60px;overflow:hidden;color:#fff;width:150vw;height:150vh;left:-25vw;top:-25vh}
+.dsx .warn{background:#6b1d2a;padding:8px 12px;font-size:13px;text-align:center}
+.dsx table{border-collapse:collapse;width:100%}
+.dsx td{padding:3px 6px;border-bottom:1px solid #22304d;font-size:13px}
+@media print{.dsx{display:none}}
+.dsx .dl{padding:8px 12px;display:grid;gap:10px}
+.dsx .dealbtn{display:flex;align-items:center;gap:12px;background:#16223c;border:2px solid #2d3f66;border-radius:12px;padding:12px;color:#e8edf5;text-align:left;cursor:pointer;font-size:15px}
+.dsx .dn{background:#2ec4b6;color:#032;font-weight:800;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;flex:none}
+.dsx .dt{flex:1}.dsx .dt small{display:block;color:#9fb0d0;margin-top:2px}.dsx .dg{color:#ffd166;font-weight:700}
+
+.dsx-credit{margin:14px 0 6px;text-align:center;font-size:13px;font-weight:600;opacity:.85}
+</style></head><body><div class="pg">
+<div class="dsx"><div id="app"></div><div class="wm" id="wm"></div></div>
+<div class="dsx-credit">&copy; 2026 Jitendra Aswani. All rights reserved. Deal Street is original teaching material; copying or redistribution without permission is not allowed.</div>
+<div class="dsx-note">Teaching illustration with simplified numbers. People and places are AI-generated and fictional. Scores reset when you close the page.</div></div>
+<script>const DEALS=[{"id": "d1", "title": "Deal 1: The Wealth Adviser's Lounge", "topic": "Time value of money", "setting": "Marina Bay, 6:40 pm. Your client wants to know what his money will do.", "tags": [{"n": "Desmond Clarke", "r": "Client", "x": 13}, {"n": "Ingrid Larsen", "r": "Wealth Adviser", "x": 37}, {"n": "Kenji Watanabe", "r": "Accountant", "x": 65}, {"n": "Lucia Herrera", "r": "Junior Analyst", "x": 89}], "story": "s1", "fixed": true, "imgs": {"base": "d1_base.jpg", "good": "d1_good.jpg", "bad": "d1_bad.jpg"}}, {"id": "d2", "title": "Deal 2: The Loan Committee", "topic": "Annuities, loans and perpetuities", "setting": "Thursday, 4 pm. A restaurant chain wants a loan and the committee wants numbers.", "tags": [{"n": "Adaeze Okonkwo", "r": "Loan Officer", "x": 12}, {"n": "Daniel Kim", "r": "Credit Analyst", "x": 37}, {"n": "Robert Hale", "r": "Client CFO", "x": 66}, {"n": "Camila Duarte", "r": "Risk Officer", "x": 90}], "story": "s2", "fixed": true, "imgs": {"base": "d2_base.jpg", "good": "d2_good.jpg", "bad": "d2_bad.jpg"}}, {"id": "d3", "title": "Deal 3: The Debt Capital Markets Desk", "topic": "Bond pricing", "setting": "Friday morning on the desk. The issuer wants to know what price the bond will fetch.", "tags": [{"n": "Karim Nasser", "r": "Banker", "x": 11}, {"n": "Aoife Brennan", "r": "Issuer CFO", "x": 36}, {"n": "Hiroshi Mori", "r": "Bond Investor", "x": 64}, {"n": "Valeria Cruz", "r": "Credit Analyst", "x": 89}], "story": "s3", "fixed": true, "imgs": {"base": "d3_base.jpg", "good": "d3_good.jpg", "bad": "d3_bad.jpg"}}, {"id": "d4", "title": "Deal 4: The Treasury Room", "topic": "Yield, duration and interest-rate risk", "setting": "Monday, 9 am. Rates are moving and the treasurer needs the portfolio checked.", "tags": [{"n": "Emre Kaya", "r": "Treasurer", "x": 10}, {"n": "Abena Mensah", "r": "Trader", "x": 33}, {"n": "Rohan Mehta", "r": "Risk Manager", "x": 61}, {"n": "Freja Lindqvist", "r": "Analyst", "x": 88}], "story": "s4", "fixed": true, "imgs": {"base": "d4_base.jpg", "good": "d4_good.jpg", "bad": "d4_bad.jpg"}}, {"id": "d5", "title": "Deal 5: The Investment Committee", "topic": "Risk and return", "setting": "Late evening. The pension trustees want to know what risk they are buying.", "tags": [{"n": "Chen Mei-Ling", "r": "Fund Manager", "x": 13}, {"n": "Pieter de Vries", "r": "Analyst", "x": 38}, {"n": "Thabo Nkosi", "r": "Pension Trustee", "x": 66}, {"n": "Siti Rahma", "r": "Risk Analyst", "x": 90}], "story": "s5", "fixed": true, "imgs": {"base": "d5_base.jpg", "good": "d5_good.jpg", "bad": "d5_bad.jpg"}}, {"id": "d6", "title": "Deal 6: The Portfolio Review", "topic": "Beta and CAPM", "setting": "Sydney, mid-afternoon. A private client is questioning what he is paid for the risk he carries.", "tags": [{"n": "Liam Foster", "r": "Portfolio Manager", "x": 12}, {"n": "Anika Rao", "r": "Quant", "x": 37}, {"n": "Andres Vargas", "r": "Private Client", "x": 66}, {"n": "Salma Idrissi", "r": "Associate", "x": 90}], "story": "s6", "fixed": true, "imgs": {"base": "d6_base.jpg", "good": "d6_good.jpg", "bad": "d6_bad.jpg"}}, {"id": "d7", "title": "Deal 7: The Equity Research Room", "topic": "Dividend discount model", "setting": "Golden hour. The research team must put a fair value on the company's shares.", "tags": [{"n": "Kasia Nowak", "r": "Equity Analyst", "x": 13}, {"n": "Paolo Reyes", "r": "Company CFO", "x": 38}, {"n": "Marlon Brown", "r": "Portfolio Manager", "x": 66}, {"n": "Linh Tran", "r": "Research Associate", "x": 90}], "story": "s7", "fixed": true, "imgs": {"base": "d7_base.jpg", "good": "d7_good.jpg", "bad": "d7_bad.jpg"}}, {"id": "d8", "title": "Deal 8: The Boardroom Finale", "topic": "Mixed deal: CAPM, valuation, loans and bonds", "setting": "The night of the vote. Everything you learned is on the table.", "fixed": true, "tags": [{"n": "Jordan Walker", "r": "CFO", "x": 10}, {"n": "Lukas Meyer", "r": "Banker", "x": 31}, {"n": "Mei Zhou", "r": "Partner", "x": 54}, {"n": "Diego Ramos", "r": "Analyst", "x": 73}, {"n": "Omar Haddad", "r": "Investor", "x": 92}], "story": "s8", "imgs": {"base": "d8_base.jpg", "good": "d8_good.jpg", "bad": "d8_bad.jpg"}}];
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[R(0,a.length-1)];
+const sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const m=x=>(x<0?'-$':'$')+Math.round(Math.abs(x)).toLocaleString('en-US');
+const m2=x=>(x<0?'-$':'$')+Math.abs(x).toFixed(2);
+const p2=x=>x.toFixed(2)+'%';
+const p1=x=>x.toFixed(1)+'%';
+const d2=x=>x.toFixed(2);
+const yrs=x=>x.toFixed(2)+' years';
+function uniq(vals,fmt){const seen=new Set(),out=[];for(const v of vals){if(!isFinite(v))continue;const k=fmt(v);if(!seen.has(k)){seen.add(k);out.push(v)}}return out}
+function Q(text,vals,fmt,steps,formula,hint){const u=uniq(vals,fmt);if(u.length<4)return null;return{text,opts:u.slice(0,4).map(fmt),a:0,steps,formula,hint}}
+const safe=fn=>sp=>{for(let i=0;i<60;i++){try{const q=fn();if(q&&q.opts&&q.opts.length===4){q.sp=sp;return q}}catch(e){}}throw new Error('gen')};
+const ann=(r,n)=>(1-Math.pow(1+r,-n))/r;
+const bondP=(F,c,y,n)=>c*F*ann(y,n)+F/Math.pow(1+y,n);
+const raw={
+fv(){const P=R(5,50)*1000,r=R(6,12),n=R(4,9),g=1+r/100;const c=P*Math.pow(g,n);
+ return Q(`I am putting ${m(P)} in a fixed deposit that pays ${r}% a year, compounded annually. What will it be worth in ${n} years?`,[c,P*(1+r*n/100),P*Math.pow(g,n-1),P*Math.pow(g,n+1)],m,
+ [`Compounding means interest earns interest: FV = PV x (1 + r)^n.`,`FV = ${m(P)} x (${g.toFixed(2)})^${n}`,`(1 + r)^${n} = ${Math.pow(g,n).toFixed(4)}`,`FV = ${m(P)} x ${Math.pow(g,n).toFixed(4)} = <b>${m(c)}</b>`,`Trap: ${m(P*(1+r*n/100))} is simple interest. It forgets interest on interest.`],'FV = PV (1+r)^n','Check the exponent: it is the number of years, not years minus one.')},
+pv(){const F=R(10,90)*1000,r=R(6,12),n=R(4,9),g=1+r/100;const c=F/Math.pow(g,n);
+ return Q(`Our client needs ${m(F)} in ${n} years for a property deal. With ${r}% a year available, how much must he invest today?`,[c,F/(1+r*n/100),F*Math.pow(1-r/100,n),F/Math.pow(g,n+1)],m,
+ [`Going backwards in time is discounting: PV = FV / (1 + r)^n.`,`PV = ${m(F)} / (${g.toFixed(2)})^${n}`,`(1 + r)^${n} = ${Math.pow(g,n).toFixed(4)}`,`PV = ${m(F)} / ${Math.pow(g,n).toFixed(4)} = <b>${m(c)}</b>`,`Trap: shrinking by r each year (x (1 - r)) is not the inverse of compounding.`],'PV = FV / (1+r)^n','Money in the future is worth less today, so PV must be well below the amount needed.')},
+ear(){const a=pick([8,9,10,11,12,14]);const e=(Math.pow(1+a/1200,12)-1)*100,q=(Math.pow(1+a/400,4)-1)*100,s=(Math.pow(1+a/200,2)-1)*100;
+ return Q(`The bank advertises ${a}% a year, but interest is paid monthly. What is the effective annual rate (EAR) the client really earns?`,[e,a,q,s],p2,
+ [`APR is a quoted rate. The EAR counts compounding: EAR = (1 + APR/m)^m - 1, with m = 12.`,`Monthly rate = ${a}% / 12 = ${(a/12).toFixed(4)}%`,`EAR = (1 + ${(a/1200).toFixed(5)})^12 - 1 = ${(Math.pow(1+a/1200,12)).toFixed(5)} - 1`,`EAR = <b>${p2(e)}</b>`,`Trap: ${a}% ignores compounding. More frequent compounding always gives an EAR above the APR.`],'EAR = (1 + APR/m)^m - 1','The EAR must be higher than the quoted rate. That removes one option at once.')},
+rate(){const P=R(10,60)*1000,r=R(6,14),n=R(4,8);const F=Math.round(P*Math.pow(1+r/100,n));const c=(Math.pow(F/P,1/n)-1)*100;
+ return Q(`The client put ${m(P)} into a fund. ${n} years later it is worth ${m(F)}. What annual compound return did it earn?`,[c,((F/P-1)/n)*100,(F/P-1)*100,(Math.pow(F/P,1/(n+1))-1)*100],p2,
+ [`Rearrange FV = PV (1 + r)^n to solve for r: r = (FV / PV)^(1/n) - 1.`,`FV / PV = ${m(F)} / ${m(P)} = ${(F/P).toFixed(4)}`,`(${(F/P).toFixed(4)})^(1/${n}) = ${Math.pow(F/P,1/n).toFixed(4)}`,`r = ${Math.pow(F/P,1/n).toFixed(4)} - 1 = <b>${p2(c)}</b>`,`Trap: ${p2(((F/P-1)/n)*100)} just divides the total gain by ${n}. That is a simple average, not a compound rate.`],'r = (FV/PV)^(1/n) - 1','The compound rate is lower than the simple average of the gain per year.')},
+annPV(){const C=R(8,60)*1000,r=R(6,12),n=R(3,8),A=ann(r/100,n);
+ return Q(`The business can pay ${m(C)} at the end of each year for ${n} years. The bank charges ${r}% a year. What is the largest loan it can support?`,[C*A,C*n,C/(r/100),C*A*(1+r/100)],m,
+ [`A loan repaid by equal yearly payments is an annuity: PV = C x [1 - (1+r)^-n] / r.`,`Annuity factor = [1 - (1.${String(r).padStart(2,'0')})^-${n}] / ${(r/100).toFixed(2)} = ${A.toFixed(4)}`,`PV = ${m(C)} x ${A.toFixed(4)} = <b>${m(C*A)}</b>`,`Trap: ${m(C*n)} adds up the payments without discounting. ${m(C/(r/100))} would be right only if the payments went on forever.`],'PV = C [1 - (1+r)^-n] / r','The loan must be worth less than the sum of the payments, and less than the forever (perpetuity) value.')},
+pmt(){const L=R(20,90)*1000,r=R(6,12),n=R(3,8),A=ann(r/100,n),P=L/A;
+ return Q(`We lend ${m(L)} at ${r}% a year, repaid in ${n} equal yearly payments, the first one a year from today. What is each payment?`,[P,L/n,L*r/100,P/(1+r/100)],m2,
+ [`Solve the annuity formula for the payment: C = PV / annuity factor.`,`Annuity factor = [1 - (1+${(r/100).toFixed(2)})^-${n}] / ${(r/100).toFixed(2)} = ${A.toFixed(4)}`,`C = ${m(L)} / ${A.toFixed(4)} = <b>${m2(P)}</b>`,`Trap: ${m2(L/n)} ignores interest. ${m2(L*r/100)} is only the first year of interest.`],'C = PV / [(1 - (1+r)^-n) / r]','Each payment must be bigger than the loan divided by the number of years, because interest is owed too.')},
+perp(){const C=R(2,9)*1000,r=R(4,10);
+ return Q(`A government bond-like instrument pays ${m(C)} a year forever. The required return is ${r}%. What is it worth today?`,[C/(r/100),C*(r/100),C/(1+r/100),C/(r/100)*(1+r/100)],m,
+ [`A perpetuity pays the same amount forever: PV = C / r.`,`PV = ${m(C)} / ${(r/100).toFixed(2)} = <b>${m(C/(r/100))}</b>`,`Trap: multiplying by r instead of dividing gives ${m(C*r/100)}, far too small.`],'PV = C / r','At ${r}% the value is about ${(100/r).toFixed(0)} times the yearly payment.'.replace('${r}',r).replace('${(100/r).toFixed(0)}',(100/r).toFixed(0)))},
+gperp(){const C=R(3,12)*1000,r=R(8,14),g=R(2,5);
+ return Q(`The first payment, one year from now, will be ${m(C)} and payments then grow ${g}% a year forever. The discount rate is ${r}%. What is the present value?`,[C/((r-g)/100),C/(r/100),C/((r+g)/100),C*(1+g/100)/((r-g)/100)],m,
+ [`A growing perpetuity: PV = C1 / (r - g), where C1 is the payment one year from now.`,`PV = ${m(C)} / (${(r/100).toFixed(2)} - ${(g/100).toFixed(2)}) = ${m(C)} / ${((r-g)/100).toFixed(2)} = <b>${m(C/((r-g)/100))}</b>`,`Trap: ${m(C*(1+g/100)/((r-g)/100))} grows the first payment once more. It is already next year's payment.`],'PV = C1 / (r - g)','Growth makes the value larger than the no-growth value C / r.')},
+bondP(){const c=R(3,9),y=c+pick([-3,-2,-1,1,2,3]);if(y<2)return null;const n=R(3,8),F=1000,p=bondP(F,c/100,y/100,n);
+ return Q(`We are issuing a ${n}-year bond with face value $1,000 and a ${c}% annual coupon. Investors demand a ${y}% yield. What price should it sell for?`,[p,F,bondP(F,c/100,y/100,n+1),c*10*ann(y/100,n)],m2,
+ [`Price = present value of the coupons + present value of the face value, all at the yield.`,`Coupon = ${c}% x $1,000 = $${c*10} a year for ${n} years`,`PV of coupons = $${c*10} x ${ann(y/100,n).toFixed(4)} = ${m2(c*10*ann(y/100,n))}`,`PV of face = $1,000 / (1.${String(y).padStart(2,'0')})^${n} = ${m2(F/Math.pow(1+y/100,n))}`,`Price = <b>${m2(p)}</b>. ${y>c?'The yield is above the coupon, so it sells at a discount.':'The yield is below the coupon, so it sells at a premium.'}`],'P = C [1-(1+y)^-n]/y + F/(1+y)^n',y>c?'The yield is above the coupon rate, so the price must be below $1,000.':'The yield is below the coupon rate, so the price must be above $1,000.')},
+zero(){const y=R(4,10),n=R(3,10),F=1000,g=1+y/100;
+ return Q(`A ${n}-year zero-coupon bond pays $1,000 at maturity and nothing before. The market yield is ${y}%. What is its price?`,[F/Math.pow(g,n),F/(1+y*n/100),F*Math.pow(1-y/100,n),F/Math.pow(g,n-1)],m2,
+ [`A zero-coupon bond has one cash flow, so price = F / (1 + y)^n.`,`(1 + y)^${n} = ${Math.pow(g,n).toFixed(4)}`,`Price = $1,000 / ${Math.pow(g,n).toFixed(4)} = <b>${m2(F/Math.pow(g,n))}</b>`],'P = F / (1+y)^n','A zero sells at a deep discount to its $1,000 face value.')},
+curyield(){const c=R(4,9),P=R(85,115)*10,n=R(3,8);if(P===1000)return null;const cy=c*10/P*100;
+ return Q(`A bond with face value $1,000 pays a ${c}% coupon and trades at $${P.toLocaleString('en-US')}, with ${n} years to maturity. What is its current yield?`,[cy,c,(1000-P)/P*100,cy+(1000-P)/P/n*100],p2,
+ [`Current yield = annual coupon / current price. It ignores gains or losses to par.`,`Coupon = ${c}% x $1,000 = $${c*10}`,`Current yield = $${c*10} / $${P.toLocaleString('en-US')} = <b>${p2(cy)}</b>`,`Trap: ${c}% is the coupon rate (coupon / face), not the current yield (coupon / price).`],'Current yield = Coupon / Price','Use the price you pay, not the face value, in the denominator.')},
+semi(){const c=R(4,9),y=c+pick([-2,-1,1,2]),n=R(2,6),F=1000;const half=bondP(F,c/200,y/200,2*n);
+ return Q(`A ${n}-year bond, face value $1,000, pays a ${c}% coupon in two half-yearly instalments. The yield is ${y}% (quoted annually, compounded half-yearly). What is the price?`,[half,bondP(F,c/100,y/100,n),bondP(F,c/200,y/100,2*n),F],m2,
+ [`Half-yearly payments mean ${2*n} periods. Coupon per period = ${c*5}, yield per period = ${y/2}%.`,`PV of coupons = $${c*5} x ${ann(y/200,2*n).toFixed(4)} = ${m2(c*5*ann(y/200,2*n))}`,`PV of face = $1,000 / (1 + ${(y/200).toFixed(4)})^${2*n} = ${m2(F/Math.pow(1+y/200,2*n))}`,`Price = <b>${m2(half)}</b>`,`Trap: using ${y}% per half-year (instead of ${y/2}%) overstates the discounting.`],'Use periods and per-period rates','Halve the coupon and halve the yield, double the number of periods.')},
+zeroYTM(){const r=R(4,12),n=R(2,6),F=1000,P=Math.round(F/Math.pow(1+r/100,n));const c=(Math.pow(F/P,1/n)-1)*100;
+ return Q(`A ${n}-year zero-coupon note with face value $1,000 is quoted at $${P}. What is its yield to maturity?`,[c,((F/P-1)/n)*100,(F/P-1)*100,(Math.pow(F/P,1/(n+1))-1)*100],p2,
+ [`Yield to maturity is the rate that equates price and the discounted face value: y = (F / P)^(1/n) - 1.`,`F / P = 1,000 / ${P} = ${(F/P).toFixed(4)}`,`y = ${(F/P).toFixed(4)}^(1/${n}) - 1 = <b>${p2(c)}</b>`,`Trap: dividing the total gain by ${n} gives a simple, not compound, yield.`],'y = (F/P)^(1/n) - 1','The compound yield is below the simple average gain per year.')},
+macD(){const c=R(4,9),y=R(4,9);const cf=[c*10,c*10,c*10+1000];let pv=cf.map((x,i)=>x/Math.pow(1+y/100,i+1));const P=pv.reduce((a,b)=>a+b),D=pv.reduce((a,b,i)=>a+b*(i+1),0)/P;
+ return Q(`A 3-year bond has face value $1,000, an annual coupon of ${c}% and a yield of ${y}%. What is its Macaulay duration?`,[D,3,D/(1+y/100),2],yrs,
+ [`Duration is the weighted average time to the cash flows, weighted by present value.`,`PVs: year 1 = ${m2(pv[0])}, year 2 = ${m2(pv[1])}, year 3 = ${m2(pv[2])}. Price = ${m2(P)}`,`D = (1 x ${m2(pv[0])} + 2 x ${m2(pv[1])} + 3 x ${m2(pv[2])}) / ${m2(P)} = <b>${yrs(D)}</b>`,`Trap: 3 years is the maturity. Because coupons come earlier, duration is shorter. ${yrs(D/(1+y/100))} is modified duration (D / (1 + y)).`],'D = sum[t x PV(CFt)] / P','Duration of a coupon bond is shorter than its maturity but longer than 2 years here.')},
+durChange(){const Dm=R(30,90)/10,P=R(90,110)*10,dy=R(25,100),X=Dm*dy/10000*P;
+ return Q(`Our bond portfolio is worth $${P.toLocaleString('en-US')} per $1,000 face and has a modified duration of ${Dm.toFixed(1)}. If yields rise by ${dy} basis points (${(dy/100).toFixed(2)}%), by roughly how much does the price change?`,[-X,X,-X/2,-X*10],m2,
+ [`Price change is about - modified duration x change in yield x price.`,`Change in yield = ${dy} bp = ${(dy/10000).toFixed(4)}`,`Change = - ${Dm.toFixed(1)} x ${(dy/10000).toFixed(4)} x $${P.toLocaleString('en-US')} = <b>${m2(-X)}</b>`,`The sign is negative: rising yields push prices down.`],'dP = - D_mod x dy x P','Yields up means price down. That removes the positive option.')},
+fisher(){const n=R(6,14),i=R(2,5),real=((1+n/100)/(1+i/100)-1)*100;
+ return Q(`The nominal return on a deposit is ${n}% and inflation is ${i}%. What is the exact real return?`,[real,n-i,n,n+i],p2,
+ [`The Fisher relation: 1 + real = (1 + nominal) / (1 + inflation).`,`1 + real = ${(1+n/100).toFixed(2)} / ${(1+i/100).toFixed(2)} = ${((1+n/100)/(1+i/100)).toFixed(5)}`,`Real return = <b>${p2(real)}</b>`,`${p2(n-i)} is the quick approximation (nominal minus inflation). It is slightly higher than the exact figure.`],'1 + real = (1 + nominal) / (1 + inflation)','The real return is below the nominal return, and slightly below nominal minus inflation.')},
+expRet(){const sets=[[0.3,0.5,0.2],[0.25,0.5,0.25],[0.2,0.5,0.3],[0.4,0.4,0.2]];const p=pick(sets),r=[R(15,30),R(6,12),R(-20,-5)];const E=p.reduce((a,x,i)=>a+x*r[i],0);
+ return Q(`The fund has three scenarios. Boom (probability ${p[0]*100}%) returns ${r[0]}%, normal (${p[1]*100}%) returns ${r[1]}%, bust (${p[2]*100}%) returns ${r[2]}%. What is the expected return?`,[E,(r[0]+r[1]+r[2])/3,r[1],p.slice().reverse().reduce((a,x,i)=>a+x*r[i],0)],p2,
+ [`Expected return = sum of probability x return.`,`= ${p[0]} x ${r[0]}% + ${p[1]} x ${r[1]}% + ${p[2]} x ${r[2]}%`,`= <b>${p2(E)}</b>`,`Trap: a simple average of ${r.join(', ')} ignores the probabilities.`],'E(r) = sum p x r','Weight each return by its probability, not equally.')},
+stdev(){const sets=[[0.3,0.5,0.2],[0.25,0.5,0.25],[0.2,0.5,0.3],[0.4,0.4,0.2]];const p=pick(sets),r=[R(15,30),R(6,12),R(-20,-5)];const E=p.reduce((a,x,i)=>a+x*r[i],0);const v=p.reduce((a,x,i)=>a+x*(r[i]-E)**2,0),s=Math.sqrt(v);
+ return Q(`Same fund: boom (${p[0]*100}%) ${r[0]}%, normal (${p[1]*100}%) ${r[1]}%, bust (${p[2]*100}%) ${r[2]}%. What is the standard deviation of its return?`,[s,v,r.reduce((a,x)=>a+Math.abs(x-E),0)/3,(Math.max(...r)-Math.min(...r))/2],p1,
+ [`Step 1: expected return E = ${p2(E)}.`,`Step 2: variance = sum of p x (r - E)^2 = ${v.toFixed(1)} (in %-squared).`,`Step 3: standard deviation = square root of variance = <b>${p1(s)}</b>`,`Trap: ${p1(v)} is the variance. You must take the square root.`],'sigma = sqrt( sum p (r - E)^2 )','Standard deviation is the square root of the variance, so it is much smaller than the variance number.')},
+portRet(){const w=R(2,8)*10,r1=R(8,16),r2=R(3,8),E=(w*r1+(100-w)*r2)/100;
+ return Q(`We put ${w}% in Fund A (expected return ${r1}%) and ${100-w}% in Fund B (expected return ${r2}%). What is the portfolio's expected return?`,[E,(r1+r2)/2,((100-w)*r1+w*r2)/100,r1+r2],p2,
+ [`The portfolio return is the weighted average of the returns.`,`= ${w/100} x ${r1}% + ${(100-w)/100} x ${r2}% = <b>${p2(E)}</b>`,`Trap: a simple average (${p2((r1+r2)/2)}) ignores the weights.`],'E(rp) = w1 E(r1) + w2 E(r2)','The answer must lie between the two returns, closer to the one with the bigger weight.')},
+portSD(){const s1=R(18,30),s2=R(8,16),w=R(4,6)*10/100,rho=pick([0.2,0.3,0.5,0,-0.2]);const v=w*w*s1*s1+(1-w)**2*s2*s2+2*w*(1-w)*rho*s1*s2,s=Math.sqrt(v);
+ return Q(`Fund A has risk (standard deviation) ${s1}%, Fund B ${s2}%. Correlation is ${rho}. With ${w*100}% in A and ${100-w*100}% in B, what is the portfolio standard deviation?`,[s,w*s1+(1-w)*s2,Math.sqrt(w*w*s1*s1+(1-w)**2*s2*s2),(s1+s2)/2],p2,
+ [`sigma^2 = w1^2 s1^2 + w2^2 s2^2 + 2 w1 w2 rho s1 s2.`,`= ${(w*w*s1*s1).toFixed(1)} + ${((1-w)**2*s2*s2).toFixed(1)} + ${(2*w*(1-w)*rho*s1*s2).toFixed(1)} = ${v.toFixed(1)}`,`sigma = square root = <b>${p2(s)}</b>`,`Trap: the weighted average of risks (${p2(w*s1+(1-w)*s2)}) is only right if correlation is +1. Diversification makes risk lower.`],'s^2 = w1^2 s1^2 + w2^2 s2^2 + 2 w1 w2 rho s1 s2','With correlation below 1, portfolio risk is below the weighted average of the two risks.')},
+capm(){const rf=R(2,5),mrp=R(4,8),b=R(6,18)/10,E=rf+b*mrp;
+ return Q(`The risk-free rate is ${rf}%, the market risk premium is ${mrp}% and the stock's beta is ${b.toFixed(1)}. What return does CAPM require?`,[E,rf+mrp,rf+b*(rf+mrp),b*mrp],p2,
+ [`CAPM: required return = rf + beta x (market premium).`,`= ${rf}% + ${b.toFixed(1)} x ${mrp}% = <b>${p2(E)}</b>`,`Trap: ${p2(b*mrp)} forgets the risk-free rate. ${p2(rf+mrp)} is the market return, which is only right at beta = 1.`],'E(r) = rf + beta (rm - rf)',b>1?'Beta above 1 means the required return is above the market return.':'Beta below 1 means the required return is below the market return.')},
+beta(){const rho=pick([0.5,0.6,0.7,0.8,0.9]),si=R(20,40),sm=R(12,18);const b=rho*si/sm;
+ return Q(`A stock has volatility ${si}%, the market has volatility ${sm}%, and their correlation is ${rho}. What is the stock's beta?`,[b,rho,si/sm,rho*sm/si],d2,
+ [`Beta = correlation x (stock volatility / market volatility).`,`= ${rho} x ${si} / ${sm} = <b>${d2(b)}</b>`,`Trap: ${rho} is the correlation, not beta. ${d2(si/sm)} ignores the correlation.`],'beta = rho x s_i / s_m','Beta scales the correlation by how volatile the stock is relative to the market.')},
+pbeta(){const w=[40,35,25],b=[R(5,9)/10,R(10,14)/10,R(15,20)/10];const pb=w.reduce((a,x,i)=>a+x*b[i]/100,0);
+ return Q(`Our portfolio holds Stock X (40%, beta ${b[0].toFixed(1)}), Stock Y (35%, beta ${b[1].toFixed(1)}) and Stock Z (25%, beta ${b[2].toFixed(1)}). What is the portfolio beta?`,[pb,(b[0]+b[1]+b[2])/3,b[0]+b[1]+b[2],b[0]],d2,
+ [`Portfolio beta is the weighted average of the betas.`,`= 0.40 x ${b[0].toFixed(1)} + 0.35 x ${b[1].toFixed(1)} + 0.25 x ${b[2].toFixed(1)} = <b>${d2(pb)}</b>`,`Trap: a simple average ignores the weights; adding the betas gives ${d2(b[0]+b[1]+b[2])}.`],'beta_p = sum w x beta','Weights matter: the 40% holding counts most.')},
+alpha(){const rf=R(2,5),mrp=R(4,8),b=R(6,16)/10,req=rf+b*mrp,off=pick([-3,-2,-1,1,2,3,4]),E=req+off;
+ return Q(`The analyst forecasts ${p2(E)} for a stock with beta ${b.toFixed(1)}. The risk-free rate is ${rf}% and the market premium ${mrp}%. What is the stock's alpha?`,[off,-off,E-rf,E-(rf+mrp)],p2,
+ [`Step 1: CAPM required return = ${rf}% + ${b.toFixed(1)} x ${mrp}% = ${p2(req)}.`,`Step 2: alpha = forecast - required = ${p2(E)} - ${p2(req)} = <b>${p2(off)}</b>`,off>0?`Positive alpha: the stock plots above the security market line, so it is a buy.`:`Negative alpha: the stock plots below the security market line, so it is overpriced.`],'alpha = E(r) - [rf + beta (rm - rf)]','Alpha compares the forecast with the CAPM required return, not with the market return.')},
+gordon0(){const D0=R(20,300)/100,r=R(9,14),g=R(2,6);const P=D0*(1+g/100)/((r-g)/100);
+ return Q(`The company just paid a dividend of $${D0.toFixed(2)}. Dividends will grow ${g}% a year forever and investors require ${r}%. What is a fair share price?`,[P,D0/((r-g)/100),D0*(1+g/100)/((r+g)/100),D0*(1+g/100)/(r/100)],m2,
+ [`Gordon model: P0 = D1 / (r - g), where D1 is next year's dividend.`,`D1 = D0 x (1 + g) = $${D0.toFixed(2)} x ${(1+g/100).toFixed(2)} = $${(D0*(1+g/100)).toFixed(3)}`,`P0 = $${(D0*(1+g/100)).toFixed(3)} / (${(r/100).toFixed(2)} - ${(g/100).toFixed(2)}) = <b>${m2(P)}</b>`,`Trap: ${m2(D0/((r-g)/100))} uses today's dividend D0 instead of next year's D1.`],'P0 = D1 / (r - g)','The formula needs next year\'s dividend D1, not the one just paid.')},
+implied(){const D1=R(2,6),P=R(30,80),g=R(2,6),r=(D1/P*100+g);
+ return Q(`The stock trades at $${P} and next year's dividend is expected to be $${D1}, growing ${g}% a year forever. What return is the market implicitly requiring?`,[r,D1/P*100,D1/P*100-g,D1/P*100*(1+g/100)],p2,
+ [`Rearrange the Gordon model: r = D1 / P0 + g.`,`D1 / P0 = ${D1} / ${P} = ${p2(D1/P*100)} (the dividend yield)`,`r = ${p2(D1/P*100)} + ${g}% = <b>${p2(r)}</b>`,`Trap: ${p2(D1/P*100)} is only the dividend yield. Return = dividend yield + growth.`],'r = D1/P0 + g','Required return = dividend yield + growth, so it is above the dividend yield.')},
+twoStage(){const D0=R(100,300)/100,g1=R(10,20),g2=R(3,5),r=R(10,14);const D1=D0*(1+g1/100),D2=D1*(1+g1/100),D3=D2*(1+g2/100),P2=D3/((r-g2)/100);const P0=D1/(1+r/100)+(D2+P2)/Math.pow(1+r/100,2);
+ return Q(`The firm just paid $${D0.toFixed(2)}. Dividends grow ${g1}% for the next 2 years, then ${g2}% forever. Required return ${r}%. What is the share worth today?`,[P0,D0*(1+g2/100)/((r-g2)/100),D1/(1+r/100)+D2/Math.pow(1+r/100,2),D1/(1+r/100)+(D2+P2)/(1+r/100)],m2,
+ [`Split it in two: the high-growth years, then the steady-growth value at year 2.`,`D1 = $${D1.toFixed(3)}, D2 = $${D2.toFixed(3)}, D3 = D2 x ${(1+g2/100).toFixed(2)} = $${D3.toFixed(3)}`,`P2 = D3 / (r - g) = $${D3.toFixed(3)} / ${((r-g2)/100).toFixed(2)} = $${P2.toFixed(2)}`,`P0 = D1/(1+r) + (D2 + P2)/(1+r)^2 = $${(D1/(1+r/100)).toFixed(2)} + $${((D2+P2)/Math.pow(1+r/100,2)).toFixed(2)} = <b>${m2(P0)}</b>`,`Trap: forgetting P2 leaves out most of the value; discounting year 2 cash only once understates the discount.`],'P0 = D1/(1+r) + (D2+P2)/(1+r)^2, P2 = D3/(r-g)','Most of the value sits in the terminal price P2, so it cannot be left out.')},
+pvgo(){const e=R(3,9),r=R(8,13),g=R(5,40),P=e/(r/100)+g;
+ return Q(`Next year's earnings per share are expected to be $${e}. The required return is ${r}%. The share trades at ${m2(P)}. How much of the price is the present value of growth opportunities (PVGO)?`,[g,e/(r/100),P-e,P/e],m2,
+ [`Price = EPS1 / r + PVGO, so PVGO = P - EPS1 / r.`,`EPS1 / r = $${e} / ${(r/100).toFixed(2)} = ${m2(e/(r/100))} (value with no growth)`,`PVGO = ${m2(P)} - ${m2(e/(r/100))} = <b>${m2(g)}</b>`],'P = EPS1/r + PVGO','The no-growth value is EPS divided by r. What the market pays above that is growth.')}
+};
+const GEN={};for(const k in raw)GEN[k]=safe(raw[k]);
+// finale chain: CAPM then Gordon using that rate
+GEN.chain=sp2=>{for(let i=0;i<60;i++){const rf=R(2,5),mrp=R(4,7),b=R(8,16)/10,r=rf+b*mrp,g=R(2,4),D1=R(2,5);if(r-g<3)continue;const P=D1/((r-g)/100);
+ const q1=Q(`For the target company: risk-free rate ${rf}%, market premium ${mrp}%, beta ${b.toFixed(1)}. What return do shareholders require (CAPM)?`,[r,rf+mrp,b*mrp,rf+b*(rf+mrp)],p2,[`Required return = rf + beta x premium = ${rf}% + ${b.toFixed(1)} x ${mrp}% = <b>${p2(r)}</b>`,`Trap: ${p2(b*mrp)} forgets the risk-free rate.`],'rf + beta (rm - rf)','Add the risk-free rate to beta times the premium.');
+ const q2=Q(`Now use that required return (${p2(r)}). Next year's dividend is $${D1}, growing ${g}% forever. What is the share worth?`,[P,D1/(r/100),D1/((r+g)/100),D1/((rf+mrp-g)/100)],m2,[`Gordon model: P0 = D1 / (r - g) = $${D1} / (${(r/100).toFixed(4)} - ${(g/100).toFixed(2)}) = <b>${m2(P)}</b>`,`Trap: ${m2(D1/(r/100))} ignores growth.`],'P0 = D1 / (r - g)','Use the rate from the previous question, minus the growth rate.');
+ if(q1&&q2){q1.sp=sp2[0];q2.sp=sp2[1];return[q1,q2]}}throw new Error('chain')};
+// Story deals: one company per deal, parameters shared across its questions.
+const STORY={};
+const rr=(x)=>Math.round(x/100)*100;
+STORY.s1=()=>{ // Desmond Clarke's savings
+ const P=R(10,50)*1000,r=R(5,9),n=R(4,8),g=1+r/100,FV=P*Math.pow(g,n);
+ const out=[];
+ out.push(Object.assign(Q(`Desmond is placing ${m(P)} of his savings in a fixed deposit paying ${r}% a year, compounded annually. What will it be worth in ${n} years?`,[FV,P*(1+r*n/100),P*Math.pow(g,n-1),P*Math.pow(g,n+1)],m,
+  [`Compounding means interest earns interest: FV = PV x (1 + r)^n.`,`FV = ${m(P)} x (${g.toFixed(2)})^${n} = ${m(P)} x ${Math.pow(g,n).toFixed(4)} = <b>${m(FV)}</b>`,`Trap: ${m(P*(1+r*n/100))} is simple interest. It forgets interest on interest.`],'FV = PV (1+r)^n','The exponent is the number of years, not years minus one.'),{sp:0}));
+ const G=R(15,45)*1000,n2=R(3,7),PV=G/Math.pow(g,n2);
+ out.push(Object.assign(Q(`Desmond's daughter starts university in ${n2} years and he wants ${m(G)} ready then. Keeping the same ${r}% deposit rate, how much must he set aside today for that goal?`,[PV,G/(1+r*n2/100),G*Math.pow(1-r/100,n2),G/Math.pow(g,n2+1)],m,
+  [`Going backwards in time is discounting: PV = FV / (1 + r)^n.`,`PV = ${m(G)} / (${g.toFixed(2)})^${n2} = ${m(G)} / ${Math.pow(g,n2).toFixed(4)} = <b>${m(PV)}</b>`,`Trap: shrinking by r each year (x (1 - r)) is not the inverse of compounding.`],'PV = FV / (1+r)^n','The amount today must be well below the goal.'),{sp:1}));
+ const a=r-1+R(0,2);const e=(Math.pow(1+a/1200,12)-1)*100;
+ out.push(Object.assign(Q(`A second bank quotes ${a}% a year with interest added monthly, against the first bank's ${r}% compounded annually. What is the second bank's effective annual rate (EAR)?`,[e,a,(Math.pow(1+a/400,4)-1)*100,(Math.pow(1+a/200,2)-1)*100],p2,
+  [`The EAR counts compounding: EAR = (1 + APR/12)^12 - 1.`,`Monthly rate = ${a}% / 12 = ${(a/12).toFixed(4)}%`,`EAR = (1 + ${(a/1200).toFixed(5)})^12 - 1 = <b>${p2(e)}</b>`,`Compare with ${r}.00% at the first bank: ${e>r?'the second bank pays more':e<r?'the first bank pays more':'they pay the same'}. The quoted ${a}% ignores compounding.`],'EAR = (1 + APR/m)^m - 1','The EAR is higher than the quoted rate because of monthly compounding.'),{sp:2}));
+ const rh=r+R(1,3),F=Math.round(P*Math.pow(1+rh/100,n)),c=(Math.pow(F/P,1/n)-1)*100;
+ out.push(Object.assign(Q(`Desmond's old fund turned the same ${m(P)} into ${m(F)} over ${n} years. What annual compound return did it earn? Did it beat the ${r}% deposit?`,[c,((F/P-1)/n)*100,(F/P-1)*100,(Math.pow(F/P,1/(n+1))-1)*100],p2,
+  [`Solve FV = PV (1 + r)^n for r: r = (FV / PV)^(1/n) - 1.`,`FV / PV = ${m(F)} / ${m(P)} = ${(F/P).toFixed(4)}`,`r = ${(F/P).toFixed(4)}^(1/${n}) - 1 = <b>${p2(c)}</b>`,`${c>r?'Yes: it beat the '+r+'% deposit.':'No: it did not beat the '+r+'% deposit.'} Trap: dividing the total gain by ${n} gives a simple average, not a compound rate.`],'r = (FV/PV)^(1/n) - 1','The compound rate is below the simple average gain per year.'),{sp:3}));
+ return out};
+STORY.s2=()=>{ // Hale Kitchens loan
+ const L=R(30,90)*10000,r=R(6,10),n=R(4,8),i=r/100,A=ann(i,n),PMT=L/A;
+ const out=[];
+ out.push(Object.assign(Q(`Hale Kitchens, a restaurant chain, wants a ${m(L)} loan at ${r}% a year, repaid in ${n} equal yearly payments, the first one a year from now. What is each payment?`,[PMT,L/n,L*i,PMT/(1+i)],m,
+  [`Solve the annuity formula for the payment: C = PV / annuity factor.`,`Annuity factor = [1 - (1.${String(r).padStart(2,'0')})^-${n}] / ${i.toFixed(2)} = ${A.toFixed(4)}`,`C = ${m(L)} / ${A.toFixed(4)} = <b>${m(PMT)}</b>`,`Trap: ${m(L/n)} ignores interest. ${m(L*i)} is only the first year of interest.`],'C = PV / [(1 - (1+r)^-n) / r]','Each payment must exceed the loan divided by the number of years.'),{sp:0}));
+ const cover=pick([1.1,1.15,1.2]),C=Math.round(PMT*cover/100)*100,cap=C*A;
+ out.push(Object.assign(Q(`Daniel checks Hale's cash flow. The restaurants generate ${m(C)} a year after costs. At ${r}% over ${n} years, what is the largest loan that cash flow can support?`,[cap,C*n,C/i,cap*(1+i)],m,
+  [`Debt service is an annuity: PV = C x [1 - (1+r)^-n] / r.`,`PV = ${m(C)} x ${A.toFixed(4)} = <b>${m(cap)}</b>`,`That is ${cap>=L?'above':'below'} the ${m(L)} requested, so the loan ${cap>=L?'fits within':'does not fit within'} Hale's cash flow.`,`Trap: ${m(C*n)} adds payments without discounting; ${m(C/i)} treats them as forever.`],'PV = C [1 - (1+r)^-n] / r','Capacity is below the sum of payments and below the forever value.'),{sp:1}));
+ const intr=L*i,prin=PMT-intr;
+ out.push(Object.assign(Q(`Camila looks at the first yearly payment on the ${m(L)} loan (${m(PMT)}). How much of that first payment repays principal?`,[prin,PMT,intr,PMT-intr*(1+i)],m,
+  [`Year 1 interest = ${m(L)} x ${i.toFixed(2)} = ${m(intr)}.`,`Principal repaid = payment - interest = ${m(PMT)} - ${m(intr)} = <b>${m(prin)}</b>`,`So the balance after year 1 is ${m(L-prin)}. Trap: the whole payment is not principal, interest is paid first.`],'Principal = payment - interest','Interest is charged on the full opening balance, so subtract it from the payment.'),{sp:3}));
+ const g=R(2,4),rd=r+R(3,5),V=C/((rd-g)/100);
+ out.push(Object.assign(Q(`Robert says the owners value the business as cash flows of ${m(C)} next year, growing ${g}% a year forever, discounted at ${rd}%. What is the business worth, and is the loan small against it?`,[V,C/(rd/100),C/((rd+g)/100),C*(1+g/100)/((rd-g)/100)],m,
+  [`A growing perpetuity: PV = C1 / (r - g).`,`PV = ${m(C)} / (${(rd/100).toFixed(2)} - ${(g/100).toFixed(2)}) = ${m(C)} / ${((rd-g)/100).toFixed(2)} = <b>${m(V)}</b>`,`The loan of ${m(L)} is ${(L/V*100).toFixed(0)}% of that value.`,`Trap: ${m(C*(1+g/100)/((rd-g)/100))} grows the first payment once more. ${m(C)} is already next year's cash flow.`],'PV = C1 / (r - g)','Growth makes the value larger than C / r.'),{sp:2}));
+ return out};
+STORY.s3=()=>{ // Brennan Logistics bond
+ const c=R(4,8),y=c+pick([-2,-1,1,2]),n=R(4,8),F=1000;if(y<2)return STORY.s3();
+ const p=bondP(F,c/100,y/100,n),cy=c*10/p*100,out=[];
+ out.push(Object.assign(Q(`Brennan Logistics is issuing a ${n}-year bond, face value $1,000, ${c}% annual coupon. Investors demand a ${y}% yield. What price should it sell for?`,[p,F,bondP(F,c/100,y/100,n+1),c*10*ann(y/100,n)],m2,
+  [`Price = PV of coupons + PV of face value, at the yield.`,`PV of coupons = $${c*10} x ${ann(y/100,n).toFixed(4)} = ${m2(c*10*ann(y/100,n))}`,`PV of face = $1,000 / (1.${String(y).padStart(2,'0')})^${n} = ${m2(F/Math.pow(1+y/100,n))}`,`Price = <b>${m2(p)}</b>. ${y>c?'The yield is above the coupon, so it sells at a discount.':'The yield is below the coupon, so it sells at a premium.'}`],'P = C [1-(1+y)^-n]/y + F/(1+y)^n',y>c?'Yield above coupon: price below $1,000.':'Yield below coupon: price above $1,000.'),{sp:0}));
+ out.push(Object.assign(Q(`Valeria wants the current yield of that bond at the price you just found (${m2(p)}).`,[cy,c,(F-p)/p*100,cy+(F-p)/p/n*100],p2,
+  [`Current yield = annual coupon / price.`,`= $${c*10} / ${m2(p)} = <b>${p2(cy)}</b>`,`Trap: ${c}% is the coupon rate (coupon / face), not coupon / price.`],'Current yield = Coupon / Price','Divide by the price paid, not the face value.'),{sp:3}));
+ const y2=y+pick([-1,1]),n2=n-1,p2v=bondP(F,c/100,y2/100,n2);
+ out.push(Object.assign(Q(`One year later the bond has ${n2} years left and market yields have moved to ${y2}%. What is the bond worth now?`,[p2v,p,bondP(F,c/100,y2/100,n),F],m2,
+  [`Reprice with ${n2} years left at ${y2}%.`,`PV of coupons = $${c*10} x ${ann(y2/100,n2).toFixed(4)} = ${m2(c*10*ann(y2/100,n2))}`,`PV of face = $1,000 / (1.${String(y2).padStart(2,'0')})^${n2} = ${m2(F/Math.pow(1+y2/100,n2))}`,`Price = <b>${m2(p2v)}</b>`,`Yields went ${y2>y?'up, so the price fell':'down, so the price rose'} compared with the issue price (${m2(p)}), apart from the shorter life.`],'P = C [1-(1+y)^-n]/y + F/(1+y)^n',y2>y?'Higher yield: price drops.':'Lower yield: price rises.'),{sp:2}));
+ const half=bondP(F,c/200,y/200,2*n);
+ out.push(Object.assign(Q(`Aoife considers paying the same ${c}% coupon in two half-yearly instalments instead, with the yield still ${y}% (compounded half-yearly). What would the ${n}-year bond sell for?`,[half,p,bondP(F,c/200,y/100,2*n),F],m2,
+  [`${2*n} periods, coupon per period = $${c*5}, yield per period = ${y/2}%.`,`PV of coupons = $${c*5} x ${ann(y/200,2*n).toFixed(4)} = ${m2(c*5*ann(y/200,2*n))}`,`PV of face = $1,000 / (1 + ${(y/200).toFixed(4)})^${2*n} = ${m2(F/Math.pow(1+y/200,2*n))}`,`Price = <b>${m2(half)}</b>`,`Trap: using ${y}% per half-year overstates the discounting.`],'Use periods and per-period rates','Halve the coupon and yield, double the periods.'),{sp:1}));
+ return out};
+STORY.s4=()=>{ // Kaya Marine treasury bond holding
+ const c=R(4,8),y=c+pick([-1,1,2]),yy=Math.max(y,3),F=1000;const cf=[c*10,c*10,c*10+1000];
+ const pv=cf.map((x,i)=>x/Math.pow(1+yy/100,i+1)),P=pv.reduce((a,b)=>a+b),D=Math.round(pv.reduce((a,b,i)=>a+b*(i+1),0)/P*100)/100,Dm=Math.round(D/(1+yy/100)*100)/100;
+ const out=[];
+ out.push(Object.assign(Q(`Kaya Marine's treasury holds a 3-year bond: face $1,000, ${c}% annual coupon, yield ${yy}%. What is its price today?`,[P,F,bondP(F,c/100,yy/100,4),c*10*ann(yy/100,3)],m2,
+  [`PV of coupons = $${c*10} x ${ann(yy/100,3).toFixed(4)} = ${m2(c*10*ann(yy/100,3))}`,`PV of face = $1,000 / (1.${String(yy).padStart(2,'0')})^3 = ${m2(F/Math.pow(1+yy/100,3))}`,`Price = <b>${m2(P)}</b>`],'P = C [1-(1+y)^-3]/y + F/(1+y)^3','Compare the coupon rate and the yield to see if it is above or below $1,000.'),{sp:0}));
+ out.push(Object.assign(Q(`Rohan wants the risk of that same bond. What is its Macaulay duration?`,[D,3,Dm,2],yrs,
+  [`Duration is the PV-weighted average time of the cash flows.`,`PVs: year 1 = ${m2(pv[0])}, year 2 = ${m2(pv[1])}, year 3 = ${m2(pv[2])}. Price = ${m2(P)}`,`D = (1 x ${m2(pv[0])} + 2 x ${m2(pv[1])} + 3 x ${m2(pv[2])}) / ${m2(P)} = <b>${yrs(D)}</b>`,`Trap: 3 years is the maturity; ${yrs(Dm)} is modified duration (D / (1 + y)).`],'D = sum[t x PV(CFt)] / P','A coupon bond has duration shorter than maturity.'),{sp:2}));
+ const dy=R(25,100),X=Dm*dy/10000*P;
+ out.push(Object.assign(Q(`Abena asks: if yields rise by ${dy} basis points (${(dy/100).toFixed(2)}%), roughly how much does the price of that bond change? Use its modified duration (${yrs(Dm).replace(' years','')}).`,[-X,X,-X/2,-X*10],m2,
+  [`Price change is about - modified duration x change in yield x price.`,`Modified duration = ${yrs(D).replace(' years','')} / (1 + ${yy/100}) = ${Dm.toFixed(2)}`,`Change = - ${Dm.toFixed(2)} x ${(dy/10000).toFixed(4)} x ${m2(P)} = <b>${m2(-X)}</b>`,`The sign is negative: rising yields push prices down.`],'dP = - D_mod x dy x P','Yields up means price down, so rule out the positive option.'),{sp:1}));
+ const i=R(2,4),real=((1+yy/100)/(1+i/100)-1)*100;
+ out.push(Object.assign(Q(`Freja reports that inflation is ${i}%. What is the exact real yield on that bond (yield ${yy}%)?`,[real,yy-i,yy,yy+i],p2,
+  [`Fisher: 1 + real = (1 + nominal) / (1 + inflation).`,`= ${(1+yy/100).toFixed(2)} / ${(1+i/100).toFixed(2)} = ${((1+yy/100)/(1+i/100)).toFixed(5)}`,`Real yield = <b>${p2(real)}</b>. The quick approximation ${p2(yy-i)} is slightly higher.`],'1 + real = (1 + nominal) / (1 + inflation)','The real yield is below the nominal yield.'),{sp:3}));
+ return out};
+STORY.s5=()=>{ // Southern Cross Pension Fund
+ const sets=[[0.3,0.5,0.2],[0.25,0.5,0.25],[0.2,0.5,0.3],[0.4,0.4,0.2]];const p=pick(sets),r=[R(16,30),R(6,12),R(-20,-6)];
+ const E0=p.reduce((a,x,i)=>a+x*r[i],0),E=Math.round(E0*100)/100,v=p.reduce((a,x,i)=>a+x*(r[i]-E0)**2,0),s=Math.round(Math.sqrt(v)*10)/10;
+ const rB=R(3,6),sB=R(6,12),w=R(4,7)*10/100,rho=pick([0.2,0.3,0.4,0]);
+ const Ep=w*E+(1-w)*rB,vp=w*w*v+(1-w)**2*sB*sB+2*w*(1-w)*rho*s*sB,sp_=Math.sqrt(vp);
+ const out=[];
+ out.push(Object.assign(Q(`The Southern Cross Pension Fund is weighing Fund A. Boom (probability ${p[0]*100}%) returns ${r[0]}%, normal (${p[1]*100}%) returns ${r[1]}%, bust (${p[2]*100}%) returns ${r[2]}%. What is Fund A's expected return?`,[E,(r[0]+r[1]+r[2])/3,r[1],p.slice().reverse().reduce((a,x,i)=>a+x*r[i],0)],p2,
+  [`Expected return = sum of probability x return.`,`= ${p[0]} x ${r[0]}% + ${p[1]} x ${r[1]}% + ${p[2]} x ${r[2]}% = <b>${p2(E)}</b>`,`Trap: a simple average ignores the probabilities.`],'E(r) = sum p x r','Weight each return by its probability.'),{sp:1}));
+ out.push(Object.assign(Q(`Siti asks about Fund A's risk, using the same scenarios. What is the standard deviation of its return?`,[s,v,r.reduce((a,x)=>a+Math.abs(x-E),0)/3,(Math.max(...r)-Math.min(...r))/2],p1,
+  [`Step 1: expected return E = ${p2(E)}.`,`Step 2: variance = sum of p x (r - E)^2 = ${v.toFixed(1)} (%-squared).`,`Step 3: standard deviation = square root = <b>${p1(s)}</b>`,`Trap: ${p1(v)} is the variance.`],'sigma = sqrt( sum p (r - E)^2 )','Take the square root of the variance.'),{sp:3}));
+ out.push(Object.assign(Q(`The fund would hold ${w*100}% in Fund A and ${100-w*100}% in Fund B, whose expected return is ${rB}%. What is the portfolio's expected return?`,[Ep,(E+rB)/2,(1-w)*E+w*rB,E+rB],p2,
+  [`Weighted average, using Fund A's ${p2(E)}:`,`= ${w} x ${p2(E)} + ${(1-w).toFixed(1)} x ${rB}% = <b>${p2(Ep)}</b>`,`Trap: a simple average ignores the weights.`],'E(rp) = w1 E(r1) + w2 E(r2)','The answer lies between the two returns, closer to the bigger weight.'),{sp:0}));
+ out.push(Object.assign(Q(`Thabo asks for the portfolio's risk. Fund A's standard deviation is ${p1(s)} (from before), Fund B's is ${sB}%, correlation ${rho}, weights as above. What is the portfolio standard deviation?`,[sp_,w*s+(1-w)*sB,Math.sqrt(w*w*v+(1-w)**2*sB*sB),(s+sB)/2],p2,
+  [`sigma^2 = w1^2 s1^2 + w2^2 s2^2 + 2 w1 w2 rho s1 s2.`,`= ${(w*w*v).toFixed(1)} + ${((1-w)**2*sB*sB).toFixed(1)} + ${(2*w*(1-w)*rho*s*sB).toFixed(1)} = ${vp.toFixed(1)}`,`sigma = <b>${p2(sp_)}</b>`,`Trap: the weighted average of risks (${p2(w*s+(1-w)*sB)}) is right only at correlation +1.`],'s^2 = w1^2 s1^2 + w2^2 s2^2 + 2 w1 w2 rho s1 s2','Portfolio risk is below the weighted average of the two risks.'),{sp:2}));
+ return out};
+STORY.s6=()=>{ // Andres Vargas's holding in Orion Tech
+ const rf=R(2,4),mrp=R(4,7),rho=pick([0.6,0.7,0.8,0.9]),si=R(24,40),sm=R(12,18),b=Math.round(rho*si/sm*100)/100,req=Math.round((rf+b*mrp)*100)/100;
+ const off=pick([-3,-2,-1,1,2,3]),Ef=req+off;
+ const w=[40,35,25],b2=R(7,10)/10,b3=R(10,14)/10,pb=0.4*b+0.35*b2+0.25*b3;
+ const out=[];
+ out.push(Object.assign(Q(`Andres Vargas owns Orion Tech. Orion's volatility is ${si}%, the market's is ${sm}%, and their correlation is ${rho}. What is Orion's beta?`,[b,rho,si/sm,rho*sm/si],d2,
+  [`Beta = correlation x (stock volatility / market volatility).`,`= ${rho} x ${si} / ${sm} = <b>${d2(b)}</b>`,`Trap: ${rho} is the correlation, not beta.`],'beta = rho x s_i / s_m','Scale the correlation by relative volatility.'),{sp:1}));
+ out.push(Object.assign(Q(`Andres asks what return he should demand from Orion. The risk-free rate is ${rf}% and the market risk premium is ${mrp}%. Using Orion's beta of ${d2(b)}, what return does CAPM require?`,[req,rf+mrp,b*mrp,rf+b*(rf+mrp)],p2,
+  [`CAPM: required return = rf + beta x premium.`,`= ${rf}% + ${d2(b)} x ${mrp}% = <b>${p2(req)}</b>`,`Trap: ${p2(b*mrp)} forgets the risk-free rate.`],'E(r) = rf + beta (rm - rf)',b>1?'Beta above 1: above the market return.':'Beta below 1: below the market return.'),{sp:2}));
+ out.push(Object.assign(Q(`Salma's analysts forecast ${p2(Ef)} for Orion. Against the CAPM return you just found (${p2(req)}), what is Orion's alpha? Is it a buy?`,[off,-off,Ef-rf,Ef-(rf+mrp)],p2,
+  [`Alpha = forecast - required = ${p2(Ef)} - ${p2(req)} = <b>${p2(off)}</b>`,off>0?`Positive alpha: Orion plots above the security market line, so it is a buy.`:`Negative alpha: Orion plots below the security market line, so it is overpriced.`],'alpha = E(r) - [rf + beta (rm - rf)]','Compare the forecast with the CAPM return, not the market return.'),{sp:3}));
+ out.push(Object.assign(Q(`Liam shows Andres's portfolio: Orion (40%, beta ${d2(b)}), Stock Y (35%, beta ${b2.toFixed(1)}), Stock Z (25%, beta ${b3.toFixed(1)}). What is the portfolio beta?`,[pb,(b+b2+b3)/3,b+b2+b3,b],d2,
+  [`Portfolio beta is the weighted average of betas.`,`= 0.40 x ${d2(b)} + 0.35 x ${b2.toFixed(1)} + 0.25 x ${b3.toFixed(1)} = <b>${d2(pb)}</b>`,`Trap: a simple average ignores weights.`],'beta_p = sum w x beta','The 40% holding counts most.'),{sp:0}));
+ return out};
+STORY.s7=()=>{ // Reyes Foods
+ const D0=R(100,300)/100,g=R(3,6),r=R(10,14),D1=Math.round(D0*(1+g/100)*100)/100,P=D1/((r-g)/100);
+ const out=[];
+ out.push(Object.assign(Q(`Reyes Foods just paid a dividend of $${D0.toFixed(2)}. Dividends are expected to grow ${g}% a year forever, and investors require ${r}%. What is a fair share price?`,[P,D0/((r-g)/100),D0*(1+g/100)/((r+g)/100),D1/(r/100)],m2,
+  [`Gordon model: P0 = D1 / (r - g), where D1 is next year's dividend.`,`D1 = D0 x (1 + g) = $${D0.toFixed(2)} x ${(1+g/100).toFixed(2)} = $${D1.toFixed(3)}`,`P0 = $${D1.toFixed(3)} / (${(r/100).toFixed(2)} - ${(g/100).toFixed(2)}) = <b>${m2(P)}</b>`,`Trap: ${m2(D0/((r-g)/100))} uses D0 instead of D1.`],'P0 = D1 / (r - g)','Use next year\'s dividend, not the one just paid.'),{sp:0}));
+ const mk=Math.round(P*(1+pick([-0.1,0.08,0.15,0.2]))*100)/100,imp=D1/mk*100+g;
+ out.push(Object.assign(Q(`Marlon notes Reyes shares actually trade at ${m2(mk)}. With next year's dividend of $${D1.toFixed(2)} and growth of ${g}%, what return is the market implicitly demanding?`,[imp,D1/mk*100,D1/mk*100-g,D1/mk*100*(1+g/100)],p2,
+  [`Rearrange Gordon: r = D1 / P0 + g.`,`D1 / P0 = $${D1.toFixed(2)} / ${m2(mk)} = ${p2(D1/mk*100)} (dividend yield)`,`r = ${p2(D1/mk*100)} + ${g}% = <b>${p2(imp)}</b>`,`Compare with the ${r}% you assumed: the market demands ${imp>r?'more':'less'}, so the shares look ${imp>r?'cheap':'expensive'} at ${m2(mk)} versus ${m2(P)} fair.`],'r = D1/P0 + g','Return = dividend yield + growth.'),{sp:2}));
+ const g1=R(10,18),g2=g,A1=D0*(1+g1/100),A2=A1*(1+g1/100),A3=A2*(1+g2/100),P2=A3/((r-g2)/100),P0=A1/(1+r/100)+(A2+P2)/Math.pow(1+r/100,2);
+ out.push(Object.assign(Q(`Paolo, the CFO, now expects a new product line: dividends grow ${g1}% for the next 2 years, then ${g2}% forever. Keeping the ${r}% required return and the same $${D0.toFixed(2)} last dividend, what is the share worth?`,[P0,D0*(1+g2/100)/((r-g2)/100),A1/(1+r/100)+A2/Math.pow(1+r/100,2),A1/(1+r/100)+(A2+P2)/(1+r/100)],m2,
+  [`D1 = $${A1.toFixed(3)}, D2 = $${A2.toFixed(3)}, D3 = D2 x ${(1+g2/100).toFixed(2)} = $${A3.toFixed(3)}`,`P2 = D3 / (r - g) = $${P2.toFixed(2)}`,`P0 = D1/(1+r) + (D2 + P2)/(1+r)^2 = <b>${m2(P0)}</b>`,`Trap: leaving out P2 drops most of the value.`],'P0 = D1/(1+r) + (D2+P2)/(1+r)^2','Most of the value sits in the terminal price P2.'),{sp:1}));
+ let po=0.5,e;for(let i=0;i<50;i++){po=pick([0.5,0.6,0.7]);e=D1/po;if(P-e/(r/100)>1)break}
+ const pv=P-e/(r/100);
+ out.push(Object.assign(Q(`Linh, the research associate, estimates next year's earnings per share at $${e.toFixed(2)} (Reyes pays out ${po*100}% as dividends). Using the original fair price of ${m2(P)} and ${r}%, how much of the price is the present value of growth opportunities (PVGO)?`,[pv,e/(r/100),P-e,P/e],m2,
+  [`Price = EPS1 / r + PVGO, so PVGO = P - EPS1 / r.`,`EPS1 / r = $${e.toFixed(2)} / ${(r/100).toFixed(2)} = ${m2(e/(r/100))} (no-growth value)`,`PVGO = ${m2(P)} - ${m2(e/(r/100))} = <b>${m2(pv)}</b>`],'P = EPS1/r + PVGO','The no-growth value is EPS / r.'),{sp:3}));
+ return out};
+STORY.s8=()=>{ // Meridian Group acquires Atlas Components
+ for(let k=0;k<80;k++){
+ const rf=R(2,4),mrp=R(4,6),b=R(8,14)/10,r=rf+b*mrp,g=R(2,4),D1=R(2,5);if(r-g<3)continue;
+ const P=D1/((r-g)/100),L=R(20,60)*10000,rl=R(6,9),n=R(5,8),i=rl/100,A=ann(i,n),PMT=L/A;
+ const y=rl+pick([-1,1,2]),F=1000,bp=bondP(F,rl/100,y/100,n);
+ const s1=R(18,28),s2=R(10,16),w=R(5,7)*10/100,rho=pick([0.2,0.3,0.5]),vv=w*w*s1*s1+(1-w)**2*s2*s2+2*w*(1-w)*rho*s1*s2,sg=Math.sqrt(vv);
+ const out=[];
+ out.push(Object.assign(Q(`Meridian Group wants to buy Atlas Components. Diego starts with Atlas's required return: risk-free rate ${rf}%, market premium ${mrp}%, beta ${b.toFixed(1)}. What return do Atlas shareholders require (CAPM)?`,[r,rf+mrp,b*mrp,rf+b*(rf+mrp)],p2,
+  [`Required return = rf + beta x premium = ${rf}% + ${b.toFixed(1)} x ${mrp}% = <b>${p2(r)}</b>`,`Trap: ${p2(b*mrp)} forgets the risk-free rate.`],'rf + beta (rm - rf)','Add the risk-free rate to beta times the premium.'),{sp:3}));
+ out.push(Object.assign(Q(`Jordan, the CFO, values Atlas with that ${p2(r)} required return. Atlas pays $${D1} next year, growing ${g}% forever. What is an Atlas share worth?`,[P,D1/(r/100),D1/((r+g)/100),D1/((rf+mrp-g)/100)],m2,
+  [`Gordon model: P0 = D1 / (r - g) = $${D1} / (${(r/100).toFixed(4)} - ${(g/100).toFixed(2)}) = <b>${m2(P)}</b>`,`Trap: ${m2(D1/(r/100))} ignores growth.`],'P0 = D1 / (r - g)','Use the rate from the previous question, minus growth.'),{sp:0}));
+ out.push(Object.assign(Q(`To fund the purchase Lukas offers a ${m(L)} bank loan at ${rl}% a year, repaid in ${n} equal yearly payments. What is each payment?`,[PMT,L/n,L*i,PMT/(1+i)],m,
+  [`C = PV / annuity factor = ${m(L)} / ${A.toFixed(4)} = <b>${m(PMT)}</b>`,`Trap: ${m(L/n)} ignores interest.`],'C = PV / [(1 - (1+r)^-n) / r]','Payments must exceed the loan divided by the number of years.'),{sp:1}));
+ out.push(Object.assign(Q(`Omar, the investor, suggests Meridian issue a ${n}-year bond instead: face $1,000, ${rl}% coupon (same as the loan rate), market yield ${y}%. What price will it fetch?`,[bp,F,bondP(F,rl/100,y/100,n+1),rl*10*ann(y/100,n)],m2,
+  [`PV of coupons = $${rl*10} x ${ann(y/100,n).toFixed(4)} = ${m2(rl*10*ann(y/100,n))}`,`PV of face = $1,000 / (1.${String(y).padStart(2,'0')})^${n} = ${m2(F/Math.pow(1+y/100,n))}`,`Price = <b>${m2(bp)}</b>. ${y>rl?'Yield above coupon: a discount.':'Yield below coupon: a premium.'}`],'P = C [1-(1+y)^-n]/y + F/(1+y)^n',y>rl?'Yield above coupon: price below $1,000.':'Yield below coupon: price above $1,000.'),{sp:4}));
+ out.push(Object.assign(Q(`Finally, Mei asks about the combined holding: ${w*100}% Meridian stock (risk ${s1}%) and ${100-w*100}% Atlas stock (risk ${s2}%), correlation ${rho}. What is the portfolio standard deviation?`,[sg,w*s1+(1-w)*s2,Math.sqrt(w*w*s1*s1+(1-w)**2*s2*s2),(s1+s2)/2],p2,
+  [`sigma^2 = w1^2 s1^2 + w2^2 s2^2 + 2 w1 w2 rho s1 s2 = ${vv.toFixed(1)}`,`sigma = <b>${p2(sg)}</b>`,`Trap: the weighted average of risks (${p2(w*s1+(1-w)*s2)}) holds only at correlation +1.`],'s^2 = w1^2 s1^2 + w2^2 s2^2 + 2 w1 w2 rho s1 s2','Risk is below the weighted average because correlation is below 1.'),{sp:2}));
+ if(out.every(q=>q&&q.opts&&q.opts.length===4))return out}
+ throw new Error('s8')};
+const STORYSAFE={};for(const k in STORY){const f=STORY[k];STORY[k]=()=>{for(let i=0;i<80;i++){try{const o=f();if(o.length&&o.every(q=>q&&q.opts&&q.opts.length===4))return o}catch(e){}}throw new Error('story '+k)}}
+function calc(s){let i=0;const pk=()=>s[i];
+ function num(){let st=i;if(pk()==='('){i++;const v=add();if(pk()!==')')throw 0;i++;return v}
+  if(pk()==='-'){i++;return -pw()}
+  while(i<s.length&&/[0-9.]/.test(s[i]))i++;if(st===i)throw 0;return parseFloat(s.slice(st,i))}
+ function pw(){let b=num();if(pk()==='^'){i++;const e=pw2();return Math.pow(b,e)}return b}
+ function pw2(){if(pk()==='-'){i++;return -pw2()}let b=num();if(pk()==='^'){i++;return Math.pow(b,pw2())}return b}
+ function mul(){let v=pw();while(pk()==='*'||pk()==='/'){const o=s[i++];const r=pw();v=o==='*'?v*r:v/r}return v}
+ function add(){let v=mul();while(pk()==='+'||pk()==='-'){const o=s[i++];const r=mul();v=o==='+'?v+r:v-r}return v}
+ const v=add();if(i<s.length)throw 0;return v}
+const TOPIC='ds-393521d57deba156a7424363';
+const SEC=90, MAXV=2;
+const $=s=>document.querySelector(s);
+let user=null, viol=[], locked=false, started=false, score=0, streak=0, dealI=0, qI=0, qs=[], t=SEC, timer=null, answered=false, hints={}, totals={}, attempts={}, t0=0, screen='entry';
+const FORMULAS=[['Future value','FV = PV (1+r)^n'],['Present value','PV = FV / (1+r)^n'],['Effective annual rate','EAR = (1 + APR/m)^m - 1'],['Solve for rate','r = (FV/PV)^(1/n) - 1'],['Perpetuity','PV = C / r'],['Growing perpetuity','PV = C1 / (r - g)'],['Annuity','PV = C [1 - (1+r)^-n] / r'],['Bond price','P = C [1-(1+y)^-n]/y + F/(1+y)^n'],['Current yield','Coupon / Price'],['Zero yield','y = (F/P)^(1/n) - 1'],['Macaulay duration','D = sum[t x PV(CFt)] / P'],['Price change','dP = - D_mod x dy x P (D_mod = D/(1+y))'],['Real rate','1+real = (1+nominal)/(1+inflation)'],['Expected return','E(r) = sum p x r'],['Std deviation','sigma = sqrt(sum p (r-E)^2)'],['Portfolio return','w1 r1 + w2 r2'],['Portfolio variance','w1^2 s1^2 + w2^2 s2^2 + 2 w1 w2 rho s1 s2'],['Beta','beta = rho x s_i / s_m'],['CAPM','E(r) = rf + beta (rm - rf)'],['Alpha','E(r) - CAPM return'],['Gordon model','P0 = D1 / (r - g)'],['Two-stage','P0 = D1/(1+r) + (D2+P2)/(1+r)^2'],['PVGO','P = EPS1/r + PVGO']];
+function code(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return ('00000000'+(h>>>0).toString(16)).slice(-8).toUpperCase()}
+function post(ev,extra){if(!user)return;const p=Object.assign({ev,name:user.name,email:user.email,at:new Date().toISOString(),warn:viol.length,locked:locked},extra||{});try{fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:JSON.stringify(p),keepalive:true}).catch(()=>{})}catch(e){}}
+function guard(){
+ const flag=why=>{if(!started||locked)return;viol.push(why);post('warn',{why});if(viol.length>=MAXV){locked=true;clearInterval(timer);post('locked',{score})}render()};
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)flag('You left the game tab.')});
+ window.addEventListener('blur',()=>{setTimeout(()=>{if(!document.hasFocus()&&document.visibilityState==='visible')flag('The game window lost focus.')},400)});
+ ['copy','cut','contextmenu','dragstart','selectstart','paste'].forEach(e=>document.addEventListener(e,ev=>{if(!ev.target.matches||!ev.target.matches('input'))ev.preventDefault()}));
+ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['c','p','s','u','a'].includes(e.key.toLowerCase())||e.key==='PrintScreen'||e.key==='F12')e.preventDefault()});
+ window.addEventListener('beforeprint',()=>{document.body.style.display='none'});window.addEventListener('afterprint',()=>{document.body.style.display=''});
+}
+function wm(){const s=user?`${user.name} ${user.email}`:'';$('#wm').innerHTML=Array(70).fill(`<span>${s}</span>`).join('')}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function render(){const a=$('#app');
+ if(locked){a.innerHTML=`<div class="ov"><div class="box"><h1>Session locked</h1><p>You left the game twice, so this attempt is locked. Your lecturer can see your name, email and score so far: <b>${score} points</b>.</p></div></div>`;return}
+ if(!started){a.innerHTML=`<div class="ov"><div class="box"><h1>Deal Street</h1><p style="color:#9fb0d0">Corporate finance deals, Sessions 1 to 10. Walk into the room, hear the deal, price it, keep your cool. Eight deals, four or five questions each.</p>
+ <label>Full name</label><input id="nm" autocomplete="name"><label>Email</label><input id="em" type="email" autocomplete="email" inputmode="email">
+ <p style="font-size:13px;color:#9fb0d0">Your name, email and scores are sent to your lecturer. Rules: ${SEC} seconds per question. Leave the game tab twice and you are locked out. Copying and printing are blocked and your name is watermarked on screen. Numbers and answer order change on every attempt. Work alone.</p>
+ <div id="er" style="color:#ff8a8a;font-size:13px;min-height:16px"></div><button class="btn pri" id="go" style="width:100%;padding:13px">Enter the building</button></div></div>`;
+  $('#go').onclick=()=>{const n=$('#nm').value.trim(),e=$('#em').value.trim().toLowerCase();if(n.length<2){$('#er').textContent='Please enter your full name.';return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(e)){$('#er').textContent='Please enter a valid email.';return}user={name:n,email:e};started=true;wm();post('start');try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(x){}screen='map';render()};return}
+ if(screen==='map')return mapScreen();
+ if(screen==='finish')return finish();
+ scene()}
+function mapScreen(){const tot=Object.values(totals).reduce((a,b)=>a+b.best,0);
+ $('#app').innerHTML=`<div class="wrap"><div class="hud"><span>Deal Street</span><span>${esc(user.name)}</span><span>Total <b>${tot}</b></span></div>
+ <div class="scenehead"><h2>The lift: pick your deal</h2><p>Eight deals across Sessions 1 to 10. Do them in any order. Replays give new numbers and keep your best score.</p></div>
+ <div class="dl">${DEALS.map((D,i)=>{const r=totals[D.id];return `<button class="dealbtn" data-i="${i}"><span class="dn">${i+1}</span><span class="dt"><b>${D.title.replace(/^Deal \d+: /,'')}</b><small>${D.topic}${r?` &middot; best ${r.correct}/${r.total} correct, ${r.best} pts`:''}</small></span><span class="dg">${r?'Replay':'Go'}</span></button>`}).join('')}</div></div>`;
+ document.querySelectorAll('.dealbtn').forEach(b=>b.onclick=()=>startDeal(+b.dataset.i))}
+function startDeal(i){dealI=i;qI=0;score=0;streak=0;const D=DEALS[i];attempts[D.id]=(attempts[D.id]||0)+1;
+ let list=STORY[D.story]();
+ qs=list;qs.forEach(q=>{const o=sh(q.opts.map((x,j)=>({x,j})));q.opts=o.map(z=>z.x);q.a=o.findIndex(z=>z.j===0)});
+ t0=Date.now();screen='play';post('deal_start',{deal:D.id,attempt:attempts[D.id]});startQ()}
+function startQ(){answered=false;hints={};t=SEC;clearInterval(timer);timer=setInterval(()=>{if(answered||locked)return;t--;const e=$('#tm');if(e)e.textContent=t+'s';const b=$('#tb');if(b)b.style.width=(t/SEC*100)+'%';if(t<=0)answer(-1)},1000);render()}
+function scene(){const D=DEALS[dealI],q=qs[qI];const sp=q.sp;const hudv=viol.length?`<div class="warn">Warning ${viol.length} of ${MAXV}: you left the game. One more time and you are locked out.</div>`:'';
+ const img=answered?(q.right?D.imgs.good:D.imgs.bad):D.imgs.base;
+ const tags=D.tags.map((g,i)=>`<div class="tag ${i===sp?'on':''}" style="left:${g.x}%">${g.n}<small>${g.r}</small></div>`).join('');
+ const cards=q.opts.map((o,j)=>{let c='card';if(answered){if(j===q.a)c+=' ok';else if(j===q.pick)c+=' bad'}if(q.gone&&q.gone.includes(j))c+=' gone';return `<button class="${c}" data-j="${j}" ${answered?'disabled':''}>${o}</button>`}).join('');
+ const intro=(qI===0&&!answered&&!q.asked)?`<div class="scenehead"><h2>${D.title}</h2><p>${D.topic}. ${D.setting}</p></div>`:`<div class="scenehead"><h2>${D.title}</h2><p>${D.topic}</p></div>`;
+ $('#app').innerHTML=`<div class="wrap">${hudv}<div class="hud"><span>${D.title.split(':')[0]} &middot; Q${qI+1}/${qs.length}</span><span>Streak <b>${streak}</b></span><span>Score <b>${score}</b></span><span>${answered?'':'Time <b id="tm">'+t+'s</b>'}</span></div><div class="bar"><i id="tb" style="width:${answered?0:t/SEC*100}%"></i></div>
+ <div class="stage"><img src="${img}" alt="">${tags}</div>${intro}
+ <div class="say" style="--px:${D.tags[sp].x}%"><span class="who">${D.tags[sp].n}, ${D.tags[sp].r}</span>${q.said||q.text}</div>
+ <div class="cards">${cards}</div>
+ ${answered?'':`<div class="tools"><button class="btn" id="hc">Calculator</button><button class="btn" id="hf">Formula sheet</button><button class="btn" id="hk" ${q.asked?'disabled':''}>Ask a colleague (-40% points)</button></div><div id="pn"></div>`}
+ ${answered?`<div class="why"><b>${q.right?'Good call.':(q.pick===-1?'Time is up.':'Not quite.')}</b> Working:${q.steps.map(s=>`<div class="step">${s}</div>`).join('')}<div style="margin-top:8px;color:#9fb0d0">${q.gain>0?'+'+q.gain+' points':'No points this time.'}</div></div><div class="tools"><button class="btn pri" id="nx">${qI+1<qs.length?'Next question':'Finish deal'}</button></div>`:''}</div>`;
+ document.querySelectorAll('.card').forEach(b=>b.onclick=()=>answer(+b.dataset.j));
+ if(!answered){$('#hc').onclick=()=>{hints.calc=1;$('#pn').innerHTML=`<div class="panel"><input id="ci" placeholder="e.g. 5000*1.08^6" inputmode="text" autocomplete="off"><div id="co" style="margin-top:8px;font-size:18px;color:#ffd166"></div><div style="color:#9fb0d0;font-size:12px">Use + - * / ^ and ( ). Type the sum and it answers.</div></div>`;$('#ci').oninput=e=>{const v=e.target.value.replace(/\s/g,'');if(/^[0-9+\-*\/().^]+$/.test(v)&&v){try{const r=calc(v);$('#co').textContent=isFinite(r)?'= '+(+r.toPrecision(10)):''}catch(x){$('#co').textContent=''}}else $('#co').textContent=''}};
+  $('#hf').onclick=()=>{hints.sheet=1;$('#pn').innerHTML=`<div class="panel"><table>${FORMULAS.map(f=>`<tr><td>${f[0]}</td><td>${f[1]}</td></tr>`).join('')}</table></div>`};
+  $('#hk').onclick=()=>{q.asked=1;const w=q.opts.map((o,j)=>j).filter(j=>j!==q.a);q.gone=sh(w).slice(0,2);const col=D.tags[(sp+1)%D.tags.length];q.said=`<i>${col.n} leans over:</i> "${q.hint} I would rule out the two greyed options."`;scene()}}
+ const nx=$('#nx');if(nx)nx.onclick=()=>{if(qI+1<qs.length){qI++;startQ()}else{screen='finish';finishDeal();render()}}}
+function answer(j){const q=qs[qI];if(answered||locked)return;answered=true;clearInterval(timer);q.pick=j;q.right=j===q.a;
+ let g=0;if(q.right){streak++;g=100+Math.round(t/SEC*50)+(streak>=3?25:0);if(q.asked)g=Math.round(g*0.6)}else streak=0;q.gain=g;score+=g;scene()}
+function finishDeal(){const D=DEALS[dealI];const n=qs.filter(q=>q.right).length;const prev=totals[D.id];
+ if(!prev||score>prev.best)totals[D.id]={best:score,correct:n,total:qs.length};
+ const secs=Math.round((Date.now()-t0)/1000);post('deal_done',{deal:D.id,dealTitle:D.title,correct:n,total:qs.length,score,attempt:attempts[D.id],secs,hints:qs.filter(q=>q.asked).length,code:code(user.email+'|'+D.id+'|'+score+'|'+n)})}
+function finish(){const D=DEALS[dealI];const n=qs.filter(q=>q.right).length;const verdict=n===qs.length?'Deal closed. Flawless.':n>=qs.length-1?'Deal closed. Strong work.':n>=2?'Deal on the table, but the client wants more numbers.':'The client walked out. Review the working and try again.';
+ const img=n>=qs.length-1?D.imgs.good:D.imgs.bad;const done=Object.keys(totals).length,tot=Object.values(totals).reduce((a,b)=>a+b.best,0);
+ $('#app').innerHTML=`<div class="wrap"><div class="hud"><span>${D.title.split(':')[0]} complete</span><span>Score <b>${score}</b></span></div><div class="stage"><img src="${img}" alt=""></div><div class="why" style="border-color:#2ec4b6"><b style="font-size:18px">${verdict}</b><div style="margin-top:6px">${n} of ${qs.length} correct. Deal score ${score} points for ${esc(user.name)}.</div><div style="margin-top:6px;color:#9fb0d0">Deals played: ${done} of ${DEALS.length}. Total best score: ${tot}. Result code ${code(user.email+'|'+D.id+'|'+score+'|'+n)}.</div></div>
+ <div class="tools"><button class="btn pri" id="lf">Back to the lift</button><button class="btn" id="rp">Replay this deal (new numbers)</button></div></div>`;
+ $('#lf').onclick=()=>{screen='map';render()};$('#rp').onclick=()=>startDeal(dealI)}
+
+guard();render();
+</script></body></html>
