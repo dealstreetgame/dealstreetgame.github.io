@@ -611,6 +611,74 @@ s5:{0:[['ril','Search a real report for items that could change cash flows or ri
 s6:{0:[['esgu','The expense ratio is on the first page of the real fact sheet.']],1:[['esgu','Find the sustainability box: ESG fund rating, carbon intensity and implied temperature rise.']],2:[['esgu','The sector table and carbon intensity show what the re-weighting changed.']]},
 s7:{0:[['tcfd','Read the original four-pillar recommendations.'],['s2','The ISSB standard.'],['tax','The EU taxonomy.'],['sfdr','SFDR.'],['tata','A real BRSR filed under the SEBI rule.']],1:[['brsr','The real SEBI circular with the assurance timetable.']]}
 };
+Object.assign(U,{sbi:'https://sbi.bank.in/web/interest-rates/deposit-rates/retail-domestic-term-deposits',
+cfpb:'https://files.consumerfinance.gov/f/201403_cfpb_loan-estimate_fixed-rate-loan-sample-H24B.pdf',
+kfs:'https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12663',
+sebipi:'https://www.sebi.gov.in/filings/public-issues.html',
+icici:'https://www.icicipruamc.com/blob/knowledgecentre/factsheet-schemes/Passive%20Schemes/Index%20Schemes/ICICI%20Prudential%20Nifty%2050%20Index%20Fund.pdf',
+dspkim:'https://www.dspim.com/media/pages/downloads/e76367d972-1764355795/kim-dsp-multi-asset-allocation-fund-nov25.pdf',
+vg500:'https://workplace.vanguard.com/assets/corp/fund_communications/pdf_publish/us-products/fact-sheet/F0540.pdf',
+wbpad:'https://documents1.worldbank.org/curated/en/218251551754892999/pdf/Bangladesh-Scaling-Up-Renewable-Energy-Project.pdf',
+rbigs:'https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64055',
+ust:'https://fiscaldata.treasury.gov/static-data/published-reports/auctions-query/announcements/A_20261119_6.pdf',
+ustcurve:'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026',
+ril:'https://www.ril.com/investors/financial-reporting/online-annual-report',
+sebifo:'https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787236407005.pdf',
+sebirm:'https://www.sebi.gov.in/legal/circulars/oct-2020/circular-on-product-labeling-in-mutual-fund-schemes-risk-o-meter_47796.html',
+lilly:'https://www.lilly.com/science/research-development/pipeline',
+k10:'https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm'});
+const mk=(k,t,src,what)=>{D[k]={t,src,u:U[k],what}};
+mk('sbi','State Bank of India term deposit interest rates','SBI, India (bank deposit disclosure)','The bank\'s published rate card for fixed deposits: interest rate by tenor, with a separate higher rate for senior citizens. This is the price of money over time that a depositor is quoted.');
+mk('cfpb','Sample Loan Estimate (fixed-rate home loan)','US Consumer Financial Protection Bureau','The standard three-page form a US lender must give a borrower. It shows the loan amount, interest rate, monthly payment, closing costs and the APR.');
+mk('kfs','RBI circular on the Key Facts Statement for loans','Reserve Bank of India, April 2024','The Indian rule that every lender must hand a borrower a one-page Key Facts Statement before the loan, with the interest rate, fees and APR in plain terms.');
+mk('sebipi','SEBI public issues: draft offer documents (DRHP)','SEBI, India','The regulator\'s list of Draft Red Herring Prospectuses. A DRHP is the Indian version of an IPO prospectus: business, risks, financials and how the money will be used.');
+mk('icici','ICICI Prudential Nifty 50 Index Fund factsheet','ICICI Prudential AMC, India','A monthly factsheet of a real Indian index fund. It shows the riskometer, beta, Sharpe ratio, tracking error and expense ratio.');
+mk('dspkim','DSP Multi Asset Allocation Fund Key Information Memorandum','DSP Mutual Fund, India','The short sales document of an Indian fund (KIM). Its asset allocation table says how much the manager may hold in equity, debt and gold.');
+mk('vg500','Vanguard 500 Index Fund fact sheet','Vanguard, United States','A US index fund fact sheet: expense ratio, assets, returns against the S&P 500 and the largest holdings.');
+mk('wbpad','World Bank Project Appraisal Document (renewable energy, Bangladesh)','World Bank','The document that justifies a real project before the money is lent. It includes the economic analysis and an economic internal rate of return (EIRR).');
+mk('rbigs','RBI Government of India stock auction results','Reserve Bank of India, 27 November 2026','Cut-off prices and implicit yields for real government bonds, for example 6.20% GS 2029 and 6.57% GS 2033. Shows price and yield moving together.');
+mk('ust','US Treasury offering announcement (2-year note)','US Treasury, November 2026','The official notice of a real Treasury auction: size, maturity, coupon rules and how bids work.');
+mk('ustcurve','Daily Treasury par yield curve rates','US Treasury','Each day\'s yields from 1 month to 30 years. This is the term structure drawn as a table.');
+mk('ril','Reliance Industries annual report','Reliance Industries Limited, India','A real Indian annual report with segment results for oil and chemicals, retail and digital, plus management discussion.');
+mk('sebifo','SEBI study on individual traders in equity derivatives','SEBI, India, 2026','A regulator study of what share of individual traders lose money. It gives real data on behaviour and on beating the market.');
+mk('sebirm','SEBI circular on the mutual fund Risk-o-meter','SEBI, India, October 2020','The rule that makes every fund show a risk label from low to very high, so investors see risk before they buy.');
+mk('lilly','Eli Lilly drug pipeline','Eli Lilly and Company, United States','The company\'s public list of drugs in Phase 1, 2 and 3 trials. Each stage is an option: spend a little now, and keep the right to spend more only if results are good.');
+mk('k10','Apple Inc. annual report (Form 10-K), segment note','SEC EDGAR, fiscal 2025','Apple\'s 10-K reports sales by segment (Americas, Europe, Greater China, Japan, Rest of Asia Pacific) and by product, the real version of divisional results.');
+const add=(r,b,k,s)=>{BD[r]=BD[r]||{};(BD[r][b]=BD[r][b]||[]).push([k,s])};
+add('d1',0,'sbi','A real bank quotes the interest rate for each tenor. That rate is what makes a rupee today worth more than a rupee later.');
+add('d1',0,'cfpb','The same idea on the borrowing side: the Loan Estimate shows interest rate and the monthly payment.');
+add('d2',0,'cfpb','This is what a lender must show a borrower: loan terms, projected payments, closing costs and APR.');
+add('d2',0,'kfs','In India the Key Facts Statement does the same job, with the all-in APR.');
+add('d4',0,'rbigs','Real government bond auction results: each bond has a price and an implied yield.');
+add('d4',0,'ust','A US Treasury auction notice: maturity and how the note is sold.');
+add('d5',0,'icici','Factsheets show risk (beta, Sharpe ratio, riskometer) beside return.');
+add('d5',0,'vg500','A US index fund shows returns and holdings next to its cost.');
+add('d6',0,'icici','Find the beta and tracking error of a real fund.');
+add('d6',0,'esgu','The ESGU fact sheet shows a beta of 1.03.');
+add('d8',0,'k10','The Apple 10-K is the real document behind a finance team\'s numbers.');
+add('d8',0,'ril','An Indian annual report shows the same story for a conglomerate.');
+add('d10',0,'k10','Look for the segment note: sales and profit by region and product.');
+add('d10',0,'ril','Reliance reports each business as a segment.');
+add('d11',0,'wbpad','A real project appraisal with cash flows, economic analysis and an internal rate of return.');
+add('d12',0,'wbpad','The economic analysis in a real appraisal tests how the return changes when assumptions move.');
+add('d14',0,'sebifo','A regulator study of real traders: most lose money, which fits an efficient market.');
+add('d15',0,'lilly','Each drug trial phase is a real option: pay a small cost now and decide later.');
+add('i1',0,'dspkim','The asset allocation table says how a fund splits money across equity, debt and gold.');
+add('i1',0,'vg500','A US fund shows its holdings and costs.');
+add('i2',0,'vg500','Top holdings show real diversification.');
+add('i2',0,'icici','The Nifty 50 factsheet shows an Indian portfolio and its sector weights.');
+add('i3',0,'icici','Beta, Sharpe ratio and tracking error appear on a real factsheet.');
+add('i3',0,'esgu','The ESGU factsheet gives beta against a benchmark.');
+add('i4',0,'sebifo','Real data on how individual traders behave and how many lose.');
+add('i4',0,'sebirm','A rule that makes funds show a risk label because investors misjudge risk.');
+add('i6',0,'ustcurve','The yield curve as a table: yields by maturity.');
+add('i6',0,'rbigs','Indian government bond yields at different maturities.');
+add('d3',0,'rbigs','Indian version: real government bond auction results with prices and yields.');
+add('i5',0,'rbigs','Real bonds with different maturities, which differ in duration.');
+add('d9',0,'sebipi','Indian IPOs file a DRHP. Open the list of draft offer documents.');
+add('i10',0,'icici','An Indian index fund factsheet beside the US ESGU one.');
+add('i10',0,'dspkim','An Indian fund Key Information Memorandum.');
+
 const inlHtml=(id,i)=>{const a=(BD[id]||{})[i];if(!a)return '';return `<div class="inl"><b>See the real document</b>`+a.map(x=>{const d=D[x[0]];return `<p><a href="${d.u}" target="_blank" rel="noopener">${d.t}</a><br><span>${x[1]}</span></p>`}).join('')+`</div>`};
 
 // ---------- UI ----------
