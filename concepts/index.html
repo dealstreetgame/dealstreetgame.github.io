@@ -679,6 +679,7 @@ add('d9',0,'sebipi','Indian IPOs file a DRHP. Open the list of draft offer docum
 add('i10',0,'icici','An Indian index fund factsheet beside the US ESGU one.');
 add('i10',0,'dspkim','An Indian fund Key Information Memorandum.');
 
+MODS.forEach(m=>{const f=Object.keys(BD[m.id]||{}).sort()[0];if(f==null)return;const base=BD[m.id][f];m.beats.forEach((b,i)=>{if(!BD[m.id][i])BD[m.id][i]=base.map(x=>[x[0],x[1]])})});
 const inlHtml=(id,i)=>{const a=(BD[id]||{})[i];if(!a)return '';return `<div class="inl"><b>See the real document</b>`+a.map(x=>{const d=D[x[0]];return `<p><a href="${d.u}" target="_blank" rel="noopener">${d.t}</a><br><span>${x[1]}</span></p>`}).join('')+`</div>`};
 
 // ---------- UI ----------
@@ -691,7 +692,7 @@ function openMod(i){cur=MODS[i];bi=-1;draw()}
 function draw(){const m=cur;const intro=bi<0;const b=intro?null:m.beats[bi];const who=intro?-1:b.who;
 let h=`<div class="hud"><button class="bk" onclick="home()">All rooms</button><b>${m.title}</b><span>${intro?'Intro':(bi+1)+' / '+m.beats.length}</span></div>`;
 h+=`<div class="stage"><img src="${BASE+IMG[m.id]}" alt=""><div class="tags">`+m.cast.map((c,i)=>{const [n,r]=c.split('|');return `<div class="tag${i==who?' on':''}">${n}<small>${r}</small></div>`}).join('')+`</div></div>`;
-if(intro){h+=`<div class="say"><div class="sp">${m.topic}</div>${m.intro}</div>${DOCS[m.id]?'<p class="src">This room ends with real documents you can open.</p>':''}<div class="nav"><button class="go" onclick="bi=0;V={};draw()">Start</button></div>`}
+if(intro){h+=`<div class="say"><div class="sp">${m.topic}</div>${m.intro}</div>${inlHtml(m.id,0)}${DOCS[m.id]?'<p class="src">This room ends with real documents you can open.</p>':''}<div class="nav"><button class="go" onclick="bi=0;V={};draw()">Start</button></div>`}
 else{const [n,r]=m.cast[b.who].split('|');h+=`<div class="say"><div class="sp">${n}, ${r}</div>${b.say}</div>`+inlHtml(m.id,bi);
 h+=`<div class="card"><div class="sls">`+b.sl.map(s=>{if(V[s[0]]==null)V[s[0]]=s[5];return `<label>${s[1]}<span class="val" id="v_${s[0]}"></span><input type="range" min="${s[2]}" max="${s[3]}" step="${s[4]}" value="${V[s[0]]}" data-k="${s[0]}"></label>`}).join('')+`</div><div class="out" id="out"></div><div id="chart"></div></div>`;
 if(b.fm)h+=`<details class="fm"><summary>The formula, if you want it</summary><p>${b.fm}</p></details>`;
